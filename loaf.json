@@ -1,15 +1,47 @@
 {
   "open": true,
-  "googleFormId": "",
-  "entries": { "pickup": "", "name": "", "contact": "", "note": "" },
+  "googleFormId": "1FAIpQLSeB8lEAIXWvAtdJ7PO7zjWikQFWzS_big2E10ttg0bBuzAXUQ",
+  "entries": {
+    "pickup": "entry.2124130792",
+    "name": "entry.554422673",
+    "contact": "entry.39287662",
+    "note": "entry.1544309062"
+  },
   "title": "Claim your free Country loaf",
   "intro": "Thanks for answering! As a thank-you, pick up my signature Country loaf, free. One per household, Enfield only, while they last.",
   "addressNote": "Pickup is at my home in Enfield. I'll email or text you the address and confirm your time.",
   "confirmation": "You're all set. See you {pickup}! I'll email or text you the address and confirm your time. Don",
   "closedMessage": "This week's free loaves have all been claimed. Thank you! I'll let you know when pre-orders open.",
   "days": [
-    { "date": "2026-12-05", "label": "Saturday, December 5", "open": true, "slots": ["9–10 a.m.", "10–11 a.m.", "11 a.m.–noon"] },
-    { "date": "2026-12-12", "label": "Saturday, December 12", "open": true, "slots": ["9–10 a.m.", "10–11 a.m.", "11 a.m.–noon"] },
-    { "date": "2026-12-19", "label": "Saturday, December 19", "open": true, "slots": ["9–10 a.m.", "10–11 a.m.", "11 a.m.–noon"] }
+    {
+      "date": "2026-12-05",
+      "label": "Saturday, December 5",
+      "open": true,
+      "slots": [
+        "9–10 a.m.",
+        "10–11 a.m.",
+        "11 a.m.–noon"
+      ]
+    },
+    {
+      "date": "2026-12-12",
+      "label": "Saturday, December 12",
+      "open": true,
+      "slots": [
+        "9–10 a.m.",
+        "10–11 a.m.",
+        "11 a.m.–noon"
+      ]
+    },
+    {
+      "date": "2026-12-19",
+      "label": "Saturday, December 19",
+      "open": true,
+      "slots": [
+        "9–10 a.m.",
+        "10–11 a.m.",
+        "11 a.m.–noon"
+      ]
+    }
   ]
 }
