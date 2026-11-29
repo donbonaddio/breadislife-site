@@ -1,7 +1,7 @@
 {
   "updated": "2026-11-29",
   "preordersOpen": false,
-  "status": "Not for sale yet. Pre-orders open once the Connecticut cottage food licence arrives.",
+  "status": "Pre-orders open once the Connecticut cottage food licence arrives.",
   "pickup": "Saturdays, 9 a.m. to noon, at Don's home in Enfield, CT",
   "allergenNote": "Every item contains wheat and is made in a home kitchen that also handles nuts and seeds. No gluten-free bread.",
   "items": [
@@ -21,7 +21,7 @@
       "name": "Focaccia",
       "price": 14,
       "unit": "9×13 slab",
-      "description": "9×13 slab with herbs and sea salt.",
+      "description": "With herbs and sea salt.",
       "allergens": [
         "wheat"
       ],
@@ -55,7 +55,7 @@
       "name": "Sourdough bagels",
       "price": 15,
       "unit": "half dozen",
-      "description": "Half a dozen sourdough bagels.",
+      "description": "Sourdough bagels.",
       "allergens": [
         "wheat"
       ],
@@ -66,7 +66,7 @@
       "name": "Seeded",
       "price": 13,
       "unit": "loaf",
-      "description": "Flax, sunflower, pumpkin and sesame.",
+      "description": "Flax, sunflower, pumpkin and sesame seeds.",
       "allergens": [
         "wheat",
         "sesame"
