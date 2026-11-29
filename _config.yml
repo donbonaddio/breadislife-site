@@ -2,3 +2,4 @@
 exclude:
   - print
   - README.md
+  - tools

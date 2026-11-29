@@ -16,23 +16,13 @@ Preview locally:
 python3 -m http.server 8765
 ```
 
-## Connecting the form to Google Forms
+## The Google Form
 
-Until `googleFormId` and every `entry` in `form.json` are filled in, the Send button
-tells people to email don@donstech.com instead.
+`form.json` is connected to the Google Form "Fresh sourdough in Enfield: would you buy it?"
+in the don@donstech.com account, which fills a linked Google Sheet. Both were made by
+`tools/create-google-form.gs` (Apps Script), so the questions match `form.json` exactly.
 
-1. Create the Google Form from `sourdough-bakery/interest-form.md`, with the questions in
-   the same order and the answer options spelled exactly as in `form.json`
-   (watch the "×" and "¾"). Question 9's "Other" must be an
-   ordinary option named Other, not Google's "Other:" text option.
-2. Keep it as **one section** with question 6 optional. The site and app only show
-   question 6 after "Maybe", and a one-section form accepts posts without extra
-   page-history fields. Don't turn on "Collect email addresses" or "Limit to 1 response"
-   (both need a Google sign-in, which a post from the site can't do).
-3. In Responses, link it to a Google Sheet. Set the confirmation message to the one in
-   `form.json` (it gives the email address, not the phone number).
-4. Get the IDs: ⋮ > **Get pre-filled link**, fill every question, **Get link**, copy it.
-   The link looks like `https://docs.google.com/forms/d/e/FORM_ID/viewform?entry.123=...`.
-   Put `FORM_ID` in `googleFormId` and each `entry.NNN` in that question's `entry`
-   (for example `"entry": "entry.123456789"`).
-5. Push, then send one test response from the site and check it reaches the Sheet.
+If you change a question's wording or options here, change it in the Google Form too, or
+answers may not land in the right column. Adding or removing a question needs its entry ID:
+in the form, ⋮ > **Get pre-filled link**, fill the question in, **Get link**, and copy the
+`entry.NNN` from the link into that question's `entry`.
