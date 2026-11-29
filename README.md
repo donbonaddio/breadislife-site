@@ -7,6 +7,7 @@ Pushing to `main` makes changes live.
 - `form.json`: the interest form's questions and Google Form IDs. The page builds the form
   from this file, and the iPhone app reads the same file.
 - `menu.json`: the menu the iPhone app shows.
+- `loaf.json`: the free Country loaf offer shown after someone sends the form (see below).
 - `print/`: the tasting card text and its QR code (to https://breadislife.app/#form).
   Not published; `_config.yml` excludes it.
 
@@ -26,3 +27,20 @@ If you change a question's wording or options here, change it in the Google Form
 answers may not land in the right column. Adding or removing a question needs its entry ID:
 in the form, ⋮ > **Get pre-filled link**, fill the question in, **Get link**, and copy the
 `entry.NNN` from the link into that question's `entry`.
+
+## Free Country loaf
+
+After someone sends the interest form, the page offers a free Country loaf and asks for a
+Saturday pickup time, their name and email or phone. Claims go to a separate Google Form,
+"Bread is Life: free Country loaf pickups", and its Sheet, so they don't mix with the survey
+answers. You send each person the address and confirm.
+
+Edit `loaf.json` and push to change it:
+
+- **Close a Saturday** once it's full (about 6 loaves to start): set that day's `"open": false`.
+- **Add a Saturday:** copy a day entry and change `date` and `label`.
+- **Change times:** edit that day's `slots`.
+- **Stop the offer:** set the top-level `"open": false`.
+
+Each Saturday stops taking claims the day before, so there's time to bake. When no days are
+open, the offer (and the line about it in the note at the top) disappears.

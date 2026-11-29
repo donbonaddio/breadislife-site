@@ -61,6 +61,15 @@
   button[disabled] { opacity: 0.6; cursor: default; }
   .status { margin-top: 1rem; max-width: 34rem; line-height: 1.55; }
   .thanks { margin-top: 1.6rem; width: 100%; max-width: 34rem; background: var(--paper); box-shadow: 0 0 0 1px var(--line); border-radius: 16px; padding: 1.4rem; line-height: 1.6; font-size: 1.05rem; }
+  .loaf { margin-top: 1rem; width: 100%; max-width: 34rem; background: var(--paper); box-shadow: 0 0 0 1.5px var(--accent); border-radius: 16px; padding: 1.4rem; text-align: left; line-height: 1.55; }
+  .loaf h3 { font-family: ui-serif, "New York", Georgia, serif; font-size: 1.5rem; color: var(--accent); line-height: 1.2; }
+  .loaf > p { margin-top: 0.6rem; }
+  .loaf .muted { color: var(--muted); font-size: 0.95rem; }
+  .loaf form { margin-top: 1rem; max-width: none; }
+  .loaf fieldset, .loaf .field { background: var(--bg); box-shadow: none; }
+  .loaf .day { font-weight: 700; margin-top: 0.5rem; }
+  .loaf .day:first-of-type { margin-top: 0; }
+  .loaf-done { font-size: 1.05rem; }
   .how { margin-top: 1.6rem; width: 100%; max-width: 34rem; display: grid; gap: 0.8rem; text-align: left; }
   .how div { background: var(--paper); box-shadow: 0 0 0 1px var(--line); border-radius: 16px; padding: 1rem 1.2rem; line-height: 1.5; }
   .how b { color: var(--accent); }
@@ -84,6 +93,7 @@
     <p>If I brought you a loaf, it&rsquo;s a gift: no charge, no catch. I&rsquo;m Don, I live here in Enfield, and I&rsquo;ve baked sourdough from the same starter for 10 years.</p>
     <p>I&rsquo;m thinking of baking every week for Saturday-morning pickup in Enfield. <b>Nothing is for sale yet.</b> I&rsquo;m waiting on my Connecticut cottage food license, and I won&rsquo;t take orders or money until it arrives.</p>
     <p>Would you tell me what you&rsquo;d buy? The form below takes about a minute. Leave your email if you&rsquo;d like to hear first when pre-orders open.</p>
+    <p id="loaf-teaser" hidden><b>As a thank-you,</b> once you&rsquo;ve sent the form you can pick up my signature Country loaf, free. Enfield only, while they last.</p>
     <p class="sign">Thank you! Don</p>
     <a class="cta" href="#form">Fill in the form</a>
     <p class="allergens">Everything contains wheat and is baked in a home kitchen that also handles nuts and seeds. I can&rsquo;t make gluten-free bread.</p>
@@ -201,6 +211,7 @@
       form.after(thanks);
       statusEl.hidden = true;
       thanks.scrollIntoView({ block: 'center' });
+      document.dispatchEvent(new CustomEvent('interest-sent', { detail: { name: answers('name')[0] || '', contact: answers('contact')[0] || '', after: thanks } }));
     } catch {
       btn.disabled = false; btn.textContent = 'Send';
       showStatus('That didn’t go through. Check your connection and try again, or email <a href="mailto:don@donstech.com?subject=Bread%20is%20Life">don@donstech.com</a>.');
@@ -213,6 +224,93 @@
     .then(r => r.json())
     .then(render)
     .catch(() => showStatus('The form couldn’t load. Please email <a href="mailto:don@donstech.com?subject=Bread%20is%20Life">don@donstech.com</a> instead.'));
+})();
+</script>
+<script>
+// Free Country loaf: offered after the survey is sent. Settings and pickup days live in loaf.json.
+(() => {
+  let cfg;
+  const el = (tag, attrs = {}, text) => {
+    const n = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
+    if (text) n.textContent = text;
+    return n;
+  };
+  const today = (() => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; })();
+  const connected = c => c.googleFormId && ['pickup', 'name', 'contact', 'note'].every(k => c.entries[k]);
+  // Claims close the day before each pickup, so there's time to bake.
+  const openDays = c => c.days.filter(d => d.open && d.date > today && d.slots.length);
+
+  fetch('loaf.json', { cache: 'no-cache' }).then(r => r.json()).then(c => {
+    if (!c.open || !connected(c) || !openDays(c).length) return;
+    cfg = c;
+    document.getElementById('loaf-teaser').hidden = false;
+  }).catch(() => {});
+
+  document.addEventListener('interest-sent', e => {
+    if (!cfg) return;
+    const { name, contact, after } = e.detail;
+    const box = el('section', { class: 'loaf', id: 'loaf', 'aria-label': cfg.title });
+    box.append(el('h3', {}, cfg.title), el('p', {}, cfg.intro));
+    const f = el('form', { novalidate: '' });
+
+    const when = el('fieldset', { id: 'loaf-when' });
+    when.append(el('legend', {}, 'When would you like to pick it up?'));
+    openDays(cfg).forEach(d => {
+      when.append(el('p', { class: 'day' }, d.label));
+      d.slots.forEach((slot, j) => {
+        const l = el('label', { class: 'opt' });
+        l.append(el('input', { type: 'radio', name: 'pickup', value: `${d.label}, ${slot}`, id: `pk-${d.date}-${j}` }), el('span', {}, slot));
+        when.append(l);
+      });
+    });
+    when.append(el('p', { class: 'error' }, 'Please pick a time.'));
+
+    const field = (id, label, value, required, autocomplete) => {
+      const b = el('div', { class: 'field', id: `loaf-${id}` });
+      const lab = el('label', { for: `lf-${id}` }, label);
+      if (required) { lab.append(' '); lab.append(el('span', { class: 'req', 'aria-hidden': 'true' }, '*')); }
+      const input = el('input', { type: 'text', id: `lf-${id}`, name: id, autocomplete });
+      input.value = value;
+      b.append(lab, input);
+      if (required) b.append(el('p', { class: 'error' }, 'Please fill this in.'));
+      return b;
+    };
+    f.append(when,
+      field('name', 'Your name', name, true, 'name'),
+      field('contact', 'Email or phone, for the address and to confirm', contact, true, 'email'),
+      field('note', 'Anything I should know? (optional)', '', false, 'off'));
+    f.append(el('p', { class: 'muted' }, cfg.addressNote));
+    const btn = el('button', { type: 'submit' }, 'Claim my loaf');
+    f.append(btn);
+    box.append(f);
+    after.after(box);
+
+    const value = n => { const i = f.querySelector(`[name="${n}"]${n === 'pickup' ? ':checked' : ''}`); return i ? i.value.trim() : ''; };
+    f.addEventListener('change', () => { if (value('pickup')) when.classList.remove('invalid'); });
+    f.addEventListener('submit', async ev => {
+      ev.preventDefault();
+      let first;
+      for (const [n, b] of [['pickup', when], ['name', f.querySelector('#loaf-name')], ['contact', f.querySelector('#loaf-contact')]]) {
+        const bad = !value(n);
+        b.classList.toggle('invalid', bad);
+        if (bad && !first) first = b;
+      }
+      if (first) { first.scrollIntoView({ block: 'center' }); first.querySelector('input')?.focus(); return; }
+      const body = new URLSearchParams();
+      for (const n of ['pickup', 'name', 'contact', 'note']) if (value(n)) body.append(cfg.entries[n], value(n));
+      btn.disabled = true; btn.textContent = 'Sending…';
+      try {
+        await fetch(`https://docs.google.com/forms/d/e/${cfg.googleFormId}/formResponse`, { method: 'POST', mode: 'no-cors', body });
+        const done = el('p', { class: 'loaf-done', role: 'status' }, cfg.confirmation.replace('{pickup}', value('pickup')));
+        f.replaceWith(done);
+        box.scrollIntoView({ block: 'center' });
+      } catch {
+        btn.disabled = false; btn.textContent = 'Claim my loaf';
+        if (!f.querySelector('.status')) f.append(el('p', { class: 'status' }, 'That didn’t go through. Check your connection and try again, or email don@donstech.com.'));
+      }
+    });
+  });
 })();
 </script>
 </body>

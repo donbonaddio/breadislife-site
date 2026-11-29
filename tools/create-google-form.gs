@@ -243,3 +243,45 @@ function logIds(form) {
   };
   Logger.log('BREADISLIFE_FORM_IDS ' + JSON.stringify(result, null, 2));
 }
+
+// ---------------------------------------------------------------------------
+// Free Country loaf pickups: a second form and Sheet, separate from the survey.
+// Run createLoafForm once and give Claude the BREADISLIFE_LOAF_IDS block from the log.
+
+function createLoafForm() {
+  const form = FormApp.create('Bread is Life: free Country loaf pickups');
+  form.setDescription('Pickup requests for a free tasting Country loaf. Filled in from breadislife.app.');
+  form.setConfirmationMessage("You're all set. I'll email or text you the address and confirm your time. Don");
+  form.setAllowResponseEdits(false);
+  form.setLimitOneResponsePerUser(false);
+  form.setShowLinkToRespondAgain(false);
+  try { form.setCollectEmail(false); } catch (e) {}
+  try { form.setRequireLogin(false); } catch (e) {}
+
+  const items = [
+    ['pickup', form.addTextItem().setTitle('Pickup day and time').setRequired(true)],
+    ['name', form.addTextItem().setTitle('Your name').setRequired(true)],
+    ['contact', form.addTextItem().setTitle('Email or phone, for the address and to confirm').setRequired(true)],
+    ['note', form.addTextItem().setTitle('Anything I should know?').setRequired(false)]
+  ];
+
+  const sheet = SpreadsheetApp.create('Bread is Life: free Country loaf pickups (responses)');
+  form.setDestination(FormApp.DestinationType.SPREADSHEET, sheet.getId());
+  try { if (form.setPublished && !form.isPublished()) form.setPublished(true); } catch (e) {}
+  try { form.setAcceptingResponses(true); } catch (e) {}
+
+  const entries = {};
+  items.forEach(([id, item]) => {
+    const url = form.createResponse().withItemResponse(item.createResponse('x')).toPrefilledUrl();
+    const m = url.match(/entry\.(\d+)=/);
+    entries[id] = m ? 'entry.' + m[1] : '';
+  });
+  const published = form.getPublishedUrl();
+  const idMatch = published.match(/\/forms\/d\/e\/([^/]+)\//);
+  Logger.log('BREADISLIFE_LOAF_IDS ' + JSON.stringify({
+    googleFormId: idMatch ? idMatch[1] : '',
+    entries: entries,
+    editLink: form.getEditUrl(),
+    sheetLink: sheet.getUrl()
+  }, null, 2));
+}
