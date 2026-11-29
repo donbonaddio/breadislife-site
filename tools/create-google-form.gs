@@ -14,12 +14,16 @@
 // createInterestForm again. Paste the form's edit link (from forms.google.com, the address
 // bar while editing it) into EXISTING_FORM_URL below, save, and run finishInterestForm.
 
+//
+// After changing wording in form.json (and here), run syncFormText with EXISTING_FORM_URL set:
+// it copies the description, confirmation, titles, help text and options into the form.
+
 const EXISTING_FORM_URL = '';
 // The questions are copied from form.json, so they match the site and app exactly.
 
 const CONFIG = {
   "title": "Fresh sourdough in Enfield: would you buy it?",
-  "description": "I'm Don, an Enfield neighbour who has baked sourdough from the same starter for 10 years. I'm thinking of offering weekly bread for Saturday-morning pickup in Enfield, starting around Christmas. I'm not taking orders or payments yet, while I wait on my state cottage food licence. This form just tells me what people want. It takes about a minute. If you leave your contact details, you'll hear first when pre-orders open.",
+  "description": "I'm Don, an Enfield neighbor who has baked sourdough from the same starter for 10 years. I'm thinking of offering weekly bread for Saturday-morning pickup in Enfield, starting around Christmas. I'm not taking orders or payments yet, while I wait on my state cottage food license. This form just tells me what people want. It takes about a minute. If you leave your contact details, you'll hear first when pre-orders open.",
   "confirmation": "Thanks! I'll be in touch when pre-orders open, probably in mid-December. Questions? Email Don at don@donstech.com.",
   "questions": [
     {
@@ -120,7 +124,7 @@ const CONFIG = {
       "title": "How did you hear about this?",
       "options": [
         "I tasted the bread",
-        "A neighbour or friend",
+        "A neighbor or friend",
         "Facebook",
         "Nextdoor",
         "Other"
@@ -186,6 +190,27 @@ function finishInterestForm() {
   try { if (form.setPublished && !form.isPublished()) form.setPublished(true); } catch (e) {}
   try { form.setAcceptingResponses(true); } catch (e) {}
   logIds(form);
+}
+
+function syncFormText() {
+  if (!EXISTING_FORM_URL) throw new Error('Paste the form\'s edit link into EXISTING_FORM_URL first.');
+  const form = FormApp.openByUrl(EXISTING_FORM_URL);
+  const items = form.getItems();
+  if (items.length !== CONFIG.questions.length) {
+    throw new Error('Expected ' + CONFIG.questions.length + ' questions, found ' + items.length);
+  }
+  form.setTitle(CONFIG.title);
+  form.setDescription(CONFIG.description);
+  form.setConfirmationMessage(CONFIG.confirmation);
+  CONFIG.questions.forEach((q, i) => {
+    let item;
+    if (q.type === 'checkboxes') item = items[i].asCheckboxItem().setChoiceValues(q.options);
+    else if (q.type === 'choice') item = items[i].asMultipleChoiceItem().setChoiceValues(q.options);
+    else item = items[i].asTextItem();
+    item.setTitle(q.title).setRequired(q.required);
+    item.setHelpText(q.showIf ? 'Only if you answered "Maybe" to question 5.' : (q.help || ''));
+  });
+  Logger.log('Form wording updated: ' + form.getPublishedUrl());
 }
 
 function logIds(form) {

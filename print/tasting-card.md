@@ -1,7 +1,7 @@
 # Tasting card
 
 A small card (A6 or a 4×6 postcard) tucked in with each free tasting loaf, for 10–15
-Enfield neighbours in weeks 1–2 (from Nov 30, 2026).
+Enfield neighbors in weeks 1–2 (from Nov 30, 2026).
 
 The QR code goes to **https://breadislife.app/#form**, the interest form on the website.
 `tasting-card-qr.png` in this folder is that code, ready to print. The site has to be
@@ -24,13 +24,13 @@ Fresh sourdough, baked in Enfield
 
 ## Back
 
-Hi neighbour,
+Hi neighbor,
 
 This loaf is a gift: no charge, no catch. I'm Don, I live here in Enfield, and I've
 baked sourdough from the same starter for 10 years.
 
 I'm thinking of baking every week for Saturday-morning pickup in Enfield.
-**Nothing is for sale yet.** I'm waiting on my Connecticut cottage food licence, and
+**Nothing is for sale yet.** I'm waiting on my Connecticut cottage food license, and
 I won't take orders or money until it arrives.
 
 Would you tell me what you thought? Scan the code for a one-minute form. Leave your
