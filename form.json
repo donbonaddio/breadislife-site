@@ -1,0 +1,71 @@
+{
+  "googleFormId": "",
+  "title": "Fresh sourdough in Enfield: would you buy it?",
+  "description": "I'm Don, an Enfield neighbour who has baked sourdough from the same starter for 10 years. I'm thinking of offering weekly bread for Saturday-morning pickup in Enfield, starting around Christmas. I'm not taking orders or payments yet, while I wait on my state cottage food licence. This form just tells me what people want. It takes about a minute. If you leave your contact details, you'll hear first when pre-orders open.",
+  "confirmation": "Thanks! I'll be in touch when pre-orders open, probably in mid-December. Questions? Email Don at don@donstech.com.",
+  "questions": [
+    {
+      "id": "buy", "entry": "", "type": "checkboxes", "required": true,
+      "title": "Which of these would you buy?",
+      "options": [
+        "Country sourdough loaf, $11",
+        "Focaccia, 9×13 slab with herbs and sea salt, $14",
+        "Cranberry pecan sourdough, $14",
+        "Cinnamon raisin sourdough, $13",
+        "Sourdough bagels, half dozen, $15",
+        "Seeded sourdough (flax, sunflower, pumpkin, sesame), $13",
+        "None of these at these prices"
+      ]
+    },
+    {
+      "id": "often", "entry": "", "type": "choice", "required": true,
+      "title": "How often would you buy?",
+      "options": ["Every week", "Every other week", "About once a month", "Holidays and special occasions only", "Probably not"]
+    },
+    {
+      "id": "price", "entry": "", "type": "choice", "required": true,
+      "title": "What do you think of $11 for a large (about 1¾ lb) country loaf?",
+      "options": ["A good deal", "About right", "A bit high, but I'd still buy it", "Too high for me"]
+    },
+    {
+      "id": "count", "entry": "", "type": "choice", "required": false,
+      "title": "How many items would you usually get at once?",
+      "options": ["1", "2", "3 or more"]
+    },
+    {
+      "id": "pickup", "entry": "", "type": "choice", "required": true,
+      "title": "Would Saturday pickup, 9 a.m. to noon, at my home in Enfield work for you?",
+      "options": ["Yes", "Maybe, but another time would suit me better", "No"]
+    },
+    {
+      "id": "betterTime", "entry": "", "type": "text", "required": false,
+      "title": "What day and time would work better?",
+      "showIf": { "question": "pickup", "answer": "Maybe, but another time would suit me better" }
+    },
+    {
+      "id": "subscription", "entry": "", "type": "choice", "required": false,
+      "title": "Would you sign up for a weekly bread subscription?",
+      "help": "Prepay for 4 weeks, pick up every Saturday, and get one loaf free each month.",
+      "options": ["Yes", "Maybe", "No"]
+    },
+    {
+      "id": "wishlist", "entry": "", "type": "text", "required": false,
+      "title": "Anything else you'd want me to bake?",
+      "help": "For example rye, baguettes or sandwich loaves. Please note: I can't make gluten-free bread, and every item is made in a home kitchen that also handles nuts and seeds."
+    },
+    {
+      "id": "heard", "entry": "", "type": "choice", "required": false,
+      "title": "How did you hear about this?",
+      "options": ["I tasted the bread", "A neighbour or friend", "Facebook", "Nextdoor", "Other"]
+    },
+    {
+      "id": "name", "entry": "", "type": "text", "required": false,
+      "title": "Your name"
+    },
+    {
+      "id": "contact", "entry": "", "type": "text", "required": false,
+      "title": "Email or phone, so I can tell you when pre-orders open",
+      "help": "I'll only use it for bread updates, and you can opt out any time."
+    }
+  ]
+}

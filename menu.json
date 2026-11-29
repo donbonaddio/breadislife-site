@@ -1,0 +1,78 @@
+{
+  "updated": "2026-11-29",
+  "preordersOpen": false,
+  "status": "Not for sale yet. Pre-orders open once the Connecticut cottage food licence arrives.",
+  "pickup": "Saturdays, 9 a.m. to noon, at Don's home in Enfield, CT",
+  "allergenNote": "Every item contains wheat and is made in a home kitchen that also handles nuts and seeds. No gluten-free bread.",
+  "items": [
+    {
+      "id": "country",
+      "name": "Country loaf",
+      "price": 11,
+      "unit": "large loaf, about 1¾ lb",
+      "description": "The everyday sourdough.",
+      "allergens": [
+        "wheat"
+      ],
+      "pendingApproval": false
+    },
+    {
+      "id": "focaccia",
+      "name": "Focaccia",
+      "price": 14,
+      "unit": "9×13 slab",
+      "description": "9×13 slab with herbs and sea salt.",
+      "allergens": [
+        "wheat"
+      ],
+      "pendingApproval": true
+    },
+    {
+      "id": "cranberry-pecan",
+      "name": "Cranberry pecan",
+      "price": 14,
+      "unit": "loaf",
+      "description": "Sourdough with cranberries and pecans.",
+      "allergens": [
+        "wheat",
+        "tree nuts (pecans)"
+      ],
+      "pendingApproval": false
+    },
+    {
+      "id": "cinnamon-raisin",
+      "name": "Cinnamon raisin",
+      "price": 13,
+      "unit": "loaf",
+      "description": "Sourdough with cinnamon and raisins.",
+      "allergens": [
+        "wheat"
+      ],
+      "pendingApproval": false
+    },
+    {
+      "id": "bagels",
+      "name": "Sourdough bagels",
+      "price": 15,
+      "unit": "half dozen",
+      "description": "Half a dozen sourdough bagels.",
+      "allergens": [
+        "wheat"
+      ],
+      "pendingApproval": true
+    },
+    {
+      "id": "seeded",
+      "name": "Seeded",
+      "price": 13,
+      "unit": "loaf",
+      "description": "Flax, sunflower, pumpkin and sesame.",
+      "allergens": [
+        "wheat",
+        "sesame"
+      ],
+      "pendingApproval": false
+    }
+  ],
+  "ingredientsNote": "Full ingredients will be listed before pre-orders open."
+}

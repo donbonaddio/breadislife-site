@@ -1,0 +1,4 @@
+# GitHub Pages (Jekyll): keep working files off the public site.
+exclude:
+  - print
+  - README.md
