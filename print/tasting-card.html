@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Bread is Life tasting cards</title>
+<!--
+  Four quarter-letter cards (4.25 × 5.5 in) per US Letter sheet.
+  Page 1 is the fronts, page 2 the backs. Print double-sided (flip on long edge) at
+  100% / actual size, then cut on the grey guides. All four cards on a sheet are
+  identical, so the backs line up whichever way the printer flips.
+  Rebuild the PDF with ./make-pdf.sh.
+-->
+<style>
+  @page { size: letter; margin: 0; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { background: #fff; }
+  body { font-family: -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif; color: #2a1d14; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .sheet { width: 8.5in; height: 11in; display: grid; grid-template-columns: 4.25in 4.25in; grid-template-rows: 5.5in 5.5in; position: relative; page-break-after: always; break-after: page; overflow: hidden; }
+  .sheet:last-child { page-break-after: auto; break-after: auto; }
+  /* cut guides */
+  .sheet::before, .sheet::after { content: ""; position: absolute; background: none; }
+  .sheet::before { left: 4.25in; top: 0; bottom: 0; border-left: 0.5pt dashed #c9b8a3; }
+  .sheet::after { top: 5.5in; left: 0; right: 0; border-top: 0.5pt dashed #c9b8a3; }
+  .card { padding: 0.38in 0.4in; display: flex; flex-direction: column; }
+
+  /* front */
+  .front { align-items: center; justify-content: center; text-align: center; background: #f6eee2; margin: 0.22in; border-radius: 0.18in; padding: 0.2in; }
+  .front img { width: 1.35in; height: 1.35in; border-radius: 0.3in; box-shadow: 0 0 0 0.75pt #e3d3bd; }
+  .front h1 { margin-top: 0.3in; font-family: "New York", Georgia, serif; font-size: 34pt; line-height: 1; color: #8a4b1f; letter-spacing: -0.01em; }
+  .front .tag { margin-top: 0.14in; font-size: 12.5pt; color: #6f5e50; font-weight: 500; }
+  .front .gift { margin-top: 0.42in; display: inline-block; padding: 0.06in 0.16in; border: 1pt solid #8a4b1f; border-radius: 1in; font-size: 8.5pt; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #8a4b1f; }
+
+  /* back */
+  .back { font-size: 9.6pt; line-height: 1.38; }
+  .back p + p { margin-top: 0.075in; }
+  .back b { color: #8a4b1f; }
+  .back .scan { margin-top: 0.12in; display: flex; align-items: center; gap: 0.16in; }
+  .back .scan img { width: 0.95in; height: 0.95in; flex: none; image-rendering: pixelated; }
+  .back .scan .url { font-weight: 700; font-size: 10.5pt; color: #8a4b1f; }
+  .back .scan .sign { margin-top: 0.06in; font-family: "New York", Georgia, serif; font-style: italic; }
+  .back .label { margin-top: auto; padding-top: 0.08in; border-top: 0.5pt solid #e3d3bd; font-size: 8pt; line-height: 1.5; color: #4a3a2e; }
+  .back .line { display: flex; gap: 0.06in; align-items: baseline; }
+  .back .line span { flex: 1; border-bottom: 0.5pt solid #9a8a7c; height: 0.16in; }
+  .back .allergen { margin-top: 0.04in; font-weight: 600; }
+</style>
+</head>
+<body>
+
+<template id="front">
+  <div class="card front">
+    <img src="../icon.png" alt="">
+    <h1>Bread is Life</h1>
+    <p class="tag">Fresh sourdough, baked in Enfield</p>
+    <span class="gift">A gift from your neighbour</span>
+  </div>
+</template>
+
+<template id="back">
+  <div class="card back">
+    <p>Hi neighbour,</p>
+    <p>This loaf is a gift: no charge, no catch. I&rsquo;m Don, I live here in Enfield, and I&rsquo;ve baked sourdough from the same starter for 10&nbsp;years.</p>
+    <p>I&rsquo;m thinking of baking every week for Saturday-morning pickup in Enfield. <b>Nothing is for sale yet.</b> I&rsquo;m waiting on my Connecticut cottage food licence, and I won&rsquo;t take orders or money until it arrives.</p>
+    <p>Would you tell me what you thought? Scan the code for a one-minute form. Leave your email if you&rsquo;d like to hear first when pre-orders open.</p>
+    <div class="scan">
+      <img src="tasting-card-qr.png" alt="QR code to breadislife.app">
+      <div>
+        <div class="url">breadislife.app</div>
+        <div class="sign">Thank you, and enjoy!<br>Don Bonaddio</div>
+      </div>
+    </div>
+    <div class="label">
+      <div class="line"><b>This loaf:</b><span></span></div>
+      <div class="line"><b>Ingredients:</b><span></span></div>
+      <div class="line"><span></span></div>
+      <div class="allergen">Contains wheat. Baked in a home kitchen that also handles nuts and seeds.</div>
+    </div>
+  </div>
+</template>
+
+<div class="sheet" id="fronts"></div>
+<div class="sheet" id="backs"></div>
+
+<script>
+  for (const [sheet, tpl] of [['fronts', 'front'], ['backs', 'back']]) {
+    const s = document.getElementById(sheet), t = document.getElementById(tpl);
+    for (let i = 0; i < 4; i++) s.append(t.content.cloneNode(true));
+  }
+</script>
+</body>
+</html>

@@ -7,6 +7,11 @@ The QR code goes to **https://breadislife.app/#form**, the interest form on the 
 `tasting-card-qr.png` in this folder is that code, ready to print. The site has to be
 pushed (so the form is live) before the cards go out.
 
+**To print:** open `tasting-card.pdf` (4 cards per US Letter sheet; page 1 fronts, page 2
+backs). Print double-sided, flip on long edge, at 100% / actual size, ideally on card stock
+(65–110 lb). Cut on the dashed lines. 4 sheets make 16 cards. The PDF is built from
+`tasting-card.html` by `./make-pdf.sh`.
+
 This folder is left out of the published site by `_config.yml`.
 
 ---
