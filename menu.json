@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-30",
+  "updated": "2026-12-03",
   "preordersOpen": false,
   "status": "Pre-orders open once the Connecticut cottage food license arrives.",
   "pickup": "Saturdays, 9 a.m. to noon, at Don's home in Enfield, CT",
@@ -7,81 +7,57 @@
   "items": [
     {
       "id": "country",
-      "name": "Country loaf",
+      "name": "Country Round",
       "price": 11,
       "unit": "large loaf, about 1¾ lb",
-      "description": "The everyday sourdough.",
+      "description": "The everyday sourdough: bread and whole wheat flour, water, salt.",
       "allergens": [
         "wheat"
       ],
       "pendingApproval": false
     },
     {
-      "id": "dinner-rolls",
-      "name": "Sourdough dinner rolls",
-      "price": 10,
-      "unit": "dozen, baked together in a 9-inch round pan",
-      "description": "Soft pull-apart rolls made with butter and milk.",
-      "allergens": [
-        "wheat",
-        "milk"
-      ],
-      "pendingApproval": true
-    },
-    {
-      "id": "focaccia",
-      "name": "Focaccia",
-      "price": 14,
-      "unit": "9×13 slab",
-      "description": "With herbs and sea salt.",
-      "allergens": [
-        "wheat"
-      ],
-      "pendingApproval": true
-    },
-    {
       "id": "cranberry-pecan",
-      "name": "Cranberry pecan",
+      "name": "Cranberry Pecan",
       "price": 14,
-      "unit": "loaf",
-      "description": "Sourdough with cranberries and pecans.",
+      "unit": "large loaf, about 2¼ lb",
+      "description": "Sourdough with toasted pecans, dried cranberries and a little lemon and orange zest.",
       "allergens": [
         "wheat",
         "tree nuts (pecans)"
       ],
-      "pendingApproval": false
-    },
-    {
-      "id": "cinnamon-raisin",
-      "name": "Cinnamon raisin",
-      "price": 13,
-      "unit": "loaf",
-      "description": "Sourdough with cinnamon and raisins.",
-      "allergens": [
-        "wheat"
-      ],
-      "pendingApproval": false
-    },
-    {
-      "id": "bagels",
-      "name": "Sourdough bagels",
-      "price": 15,
-      "unit": "half dozen",
-      "description": "Sourdough bagels.",
-      "allergens": [
-        "wheat"
-      ],
       "pendingApproval": true
     },
     {
-      "id": "seeded",
-      "name": "Seeded",
-      "price": 13,
-      "unit": "loaf",
-      "description": "Flax, sunflower, pumpkin and sesame seeds.",
+      "id": "ciabatta",
+      "name": "Ciabatta",
+      "price": 8,
+      "unit": "2 large ciabatta, about 1 lb",
+      "description": "Rustic Italian-style bread with an open crumb, made with a poolish.",
       "allergens": [
-        "wheat",
-        "sesame"
+        "wheat"
+      ],
+      "pendingApproval": false
+    },
+    {
+      "id": "demi-baguettes",
+      "name": "Demi-Baguettes",
+      "price": 9,
+      "unit": "2 demi-baguettes, about 1 lb 6 oz",
+      "description": "Crisp short baguettes made with a poolish and sourdough leaven. Best the day you pick them up.",
+      "allergens": [
+        "wheat"
+      ],
+      "pendingApproval": false
+    },
+    {
+      "id": "rye",
+      "name": "Rye with Caraway",
+      "price": 12,
+      "unit": "sandwich loaf, about 2 lb",
+      "description": "Sourdough rye with caraway seeds, baked in a loaf tin.",
+      "allergens": [
+        "wheat"
       ],
       "pendingApproval": false
     }
