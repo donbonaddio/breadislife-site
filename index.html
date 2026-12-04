@@ -102,7 +102,7 @@
   <h2 class="section" id="form">Fresh sourdough in Enfield: would you buy it?</h2>
   <p class="lede" id="form-description">I&rsquo;m Don, an Enfield neighbor who has baked sourdough from the same starter for 10 years. I&rsquo;m thinking of offering weekly bread for Saturday-morning pickup in Enfield, starting around Christmas. I&rsquo;m not taking orders or payments yet, while I wait on my state cottage food license. This form just tells me what people want. It takes about a minute. If you leave your contact details, you&rsquo;ll hear first when pre-orders open.</p>
   <form id="interest" novalidate>
-    <noscript><p class="status">The form needs JavaScript. You can also email <a href="mailto:don@donstech.com?subject=Bread%20is%20Life">don@donstech.com</a>.</p></noscript>
+    <noscript><p class="status">The form needs JavaScript. You can also email <a href="mailto:orders@breadislife.app?subject=Bread%20is%20Life">orders@breadislife.app</a>.</p></noscript>
   </form>
   <p class="status" id="form-status" role="status" hidden></p>
 
@@ -115,7 +115,7 @@
 
   <section class="support" id="support">
     <h2>Contact</h2>
-    <p>Questions or ideas? Email <a href="mailto:don@donstech.com?subject=Bread%20is%20Life">don@donstech.com</a>.</p>
+    <p>Questions or ideas? Email <a href="mailto:orders@breadislife.app?subject=Bread%20is%20Life">orders@breadislife.app</a>.</p>
   </section>
 
   <footer>Bread is Life · Don Bonaddio · Enfield, CT<br>App by <a href="https://donstech.com">donstech</a></footer>
@@ -192,7 +192,7 @@
 
     const connected = config.googleFormId && config.questions.every(q => q.entry);
     if (!connected) {
-      showStatus('Sorry, the form isn’t switched on yet. Please email <a href="mailto:don@donstech.com?subject=Bread%20is%20Life">don@donstech.com</a> instead.');
+      showStatus('Sorry, the form isn’t switched on yet. Please email <a href="mailto:orders@breadislife.app?subject=Bread%20is%20Life">orders@breadislife.app</a> instead.');
       return;
     }
     const body = new URLSearchParams();
@@ -207,14 +207,14 @@
       await fetch(`https://docs.google.com/forms/d/e/${config.googleFormId}/formResponse`, { method: 'POST', mode: 'no-cors', body });
       form.hidden = true;
       const thanks = el('div', { class: 'thanks', role: 'status' });
-      thanks.innerHTML = config.confirmation.replace('don@donstech.com', '<a href="mailto:don@donstech.com?subject=Bread%20is%20Life">don@donstech.com</a>');
+      thanks.innerHTML = config.confirmation.replace('orders@breadislife.app', '<a href="mailto:orders@breadislife.app?subject=Bread%20is%20Life">orders@breadislife.app</a>');
       form.after(thanks);
       statusEl.hidden = true;
       thanks.scrollIntoView({ block: 'center' });
       document.dispatchEvent(new CustomEvent('interest-sent', { detail: { name: answers('name')[0] || '', contact: answers('contact')[0] || '', after: thanks } }));
     } catch {
       btn.disabled = false; btn.textContent = 'Send';
-      showStatus('That didn’t go through. Check your connection and try again, or email <a href="mailto:don@donstech.com?subject=Bread%20is%20Life">don@donstech.com</a>.');
+      showStatus('That didn’t go through. Check your connection and try again, or email <a href="mailto:orders@breadislife.app?subject=Bread%20is%20Life">orders@breadislife.app</a>.');
     }
   });
 
@@ -223,7 +223,7 @@
   fetch('form.json', { cache: 'no-cache' })
     .then(r => r.json())
     .then(render)
-    .catch(() => showStatus('The form couldn’t load. Please email <a href="mailto:don@donstech.com?subject=Bread%20is%20Life">don@donstech.com</a> instead.'));
+    .catch(() => showStatus('The form couldn’t load. Please email <a href="mailto:orders@breadislife.app?subject=Bread%20is%20Life">orders@breadislife.app</a> instead.'));
 })();
 </script>
 <script>
@@ -307,7 +307,7 @@
         box.scrollIntoView({ block: 'center' });
       } catch {
         btn.disabled = false; btn.textContent = 'Claim my loaf';
-        if (!f.querySelector('.status')) f.append(el('p', { class: 'status' }, 'That didn’t go through. Check your connection and try again, or email don@donstech.com.'));
+        if (!f.querySelector('.status')) f.append(el('p', { class: 'status' }, 'That didn’t go through. Check your connection and try again, or email orders@breadislife.app.'));
       }
     });
   });
