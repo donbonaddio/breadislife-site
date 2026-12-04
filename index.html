@@ -77,6 +77,23 @@
   .support h2 { font-size: 0.85rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.4rem; }
   a.inline, .support a, .status a, .thanks a { color: var(--accent); text-decoration: none; font-weight: 600; }
   a.inline:hover, .support a:hover, .status a:hover, .thanks a:hover { text-decoration: underline; }
+  .order { margin-top: 1.6rem; width: 100%; max-width: 34rem; display: grid; gap: 0.8rem; text-align: left; }
+  .order[hidden] { display: none; }
+  .order .main { justify-self: center; display: inline-block; padding: 0.8rem 1.6rem; border-radius: 999px; background: var(--accent); color: var(--paper); font-weight: 700; font-size: 1.05rem; text-decoration: none; text-align: center; }
+  .order .main:hover, .order .buy:hover { filter: brightness(1.08); }
+  .order .info { text-align: center; color: var(--muted); line-height: 1.5; }
+  .order .info b { color: var(--ink); }
+  .item { background: var(--paper); box-shadow: 0 0 0 1px var(--line); border-radius: 16px; padding: 1rem 1.2rem 1.1rem; line-height: 1.5; }
+  .item .top { display: flex; align-items: baseline; gap: 0.6rem; }
+  .item h3 { font-family: ui-serif, "New York", Georgia, serif; font-size: 1.3rem; color: var(--accent); line-height: 1.2; flex: 1; }
+  .item .price { font-weight: 700; font-variant-numeric: tabular-nums; }
+  .item .unit { color: var(--muted); font-weight: 500; font-size: 0.95rem; }
+  .item .desc { margin-top: 0.3rem; }
+  .item .foot { margin-top: 0.6rem; display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; }
+  .item .contains { flex: 1; font-size: 0.85rem; color: var(--muted); }
+  .item .buy { padding: 0.5rem 1.2rem; border-radius: 999px; background: var(--accent); color: var(--paper); font-weight: 700; text-decoration: none; }
+  .item .pending { font-size: 0.8rem; font-weight: 600; padding: 0.2rem 0.6rem; border-radius: 999px; border: 1px solid var(--accent); color: var(--accent); }
+  .order .allergens { font-size: 0.9rem; color: var(--muted); line-height: 1.5; }
   footer { margin-top: 2.6rem; font-size: 0.85rem; color: var(--muted); line-height: 1.6; }
   footer a { color: var(--muted); text-decoration: none; }
   footer a:hover { color: var(--accent); }
@@ -98,6 +115,9 @@
     <a class="cta" href="#form">Fill in the form</a>
     <p class="allergens">Everything contains wheat and is baked in a home kitchen that also handles nuts and seeds. I can&rsquo;t make gluten-free bread.</p>
   </section>
+
+  <h2 class="section" id="order" hidden>This week&rsquo;s bread</h2>
+  <section class="order" id="order-menu" aria-labelledby="order" hidden></section>
 
   <h2 class="section" id="form">Fresh sourdough in Enfield: would you buy it?</h2>
   <p class="lede" id="form-description">I&rsquo;m Don, an Enfield neighbor who has baked sourdough from the same starter for 10 years. I&rsquo;m thinking of offering weekly bread for Saturday-morning pickup in Enfield, starting around Christmas. I&rsquo;m not taking orders or payments yet, while I wait on my state cottage food license. This form just tells me what people want. It takes about a minute. If you leave your contact details, you&rsquo;ll hear first when pre-orders open.</p>
@@ -311,6 +331,49 @@
       }
     });
   });
+})();
+</script>
+<script>
+// Pre-orders through Square Online. Shown only when menu.json has "preordersOpen": true and an "orderUrl".
+(() => {
+  const el = (tag, attrs = {}, text) => {
+    const n = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
+    if (text) n.textContent = text;
+    return n;
+  };
+  const safe = u => { try { return new URL(u).protocol === 'https:' ? u : null; } catch { return null; } };
+  const money = n => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: Number.isInteger(n) ? 0 : 2 }).format(n);
+  const link = (cls, href, text, label) => {
+    const a = el('a', { class: cls, href, target: '_blank', rel: 'noopener' }, text);
+    if (label) a.setAttribute('aria-label', label);
+    return a;
+  };
+
+  fetch('menu.json', { cache: 'no-cache' }).then(r => r.json()).then(m => {
+    const orderUrl = safe(m.orderUrl);
+    if (!m.preordersOpen || !orderUrl) return;
+    const box = document.getElementById('order-menu');
+    box.append(
+      link('main', orderUrl, 'Pre-order for Saturday pickup'),
+      el('p', { class: 'info' }, m.pickup),
+      el('p', { class: 'info' }, 'Pay online, then pick up at my door in Enfield. No shipping or delivery services.'));
+    for (const item of m.items) {
+      const card = el('article', { class: 'item' });
+      const top = el('div', { class: 'top' });
+      top.append(el('h3', {}, item.name), el('span', { class: 'price' }, money(Number(item.price))));
+      const foot = el('div', { class: 'foot' });
+      foot.append(el('span', { class: 'contains' }, 'Contains: ' + item.allergens.join(', ')));
+      if (item.pendingApproval) foot.append(el('span', { class: 'pending' }, 'Awaiting state approval'));
+      else foot.append(link('buy', safe(item.orderUrl) || orderUrl, 'Order', `Order ${item.name}`));
+      card.append(top, el('p', { class: 'unit' }, item.unit), el('p', { class: 'desc' }, item.description), foot);
+      box.append(card);
+    }
+    if (m.allergenNote) box.append(el('p', { class: 'allergens' }, m.allergenNote));
+    document.querySelector('.badge').textContent = 'Pre-orders open · Saturday pickup';
+    document.getElementById('order').hidden = false;
+    box.hidden = false;
+  }).catch(() => {});
 })();
 </script>
 </body>

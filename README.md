@@ -6,7 +6,8 @@ Pushing to `main` makes changes live.
 - `index.html`: the page, with the tasting-card note and the interest form.
 - `form.json`: the interest form's questions and Google Form IDs. The page builds the form
   from this file, and the iPhone app reads the same file.
-- `menu.json`: the menu the iPhone app shows.
+- `menu.json`: the menu the iPhone app shows. With `preordersOpen` true and an `orderUrl`
+  (the Square Online order page), the site and app show Order buttons: see `print/preorders.md`.
 - `loaf.json`: the free Country loaf offer shown after someone sends the form (see below).
 - `print/`: the tasting card text and its QR code (to https://breadislife.app/#form).
   Not published; `_config.yml` excludes it.
