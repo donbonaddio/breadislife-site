@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Order — Bread is Life</title>
+<meta name="description" content="Pre-order fresh sourdough from Bread is Life for Saturday curbside pickup in Enfield, CT.">
+<meta property="og:title" content="Order sourdough — Bread is Life">
+<meta property="og:description" content="Fresh sourdough for Saturday curbside pickup in Enfield, CT.">
+<meta property="og:image" content="https://breadislife.app/photos/side.jpg">
+<meta name="theme-color" content="#8a4b1f">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://breadislife-orders.donbonaddio.workers.dev">
+<style>
+  :root { --accent: #8a4b1f; --accent-ink: #fffaf3; --bg: #f6eee2; --paper: #fffaf3; --ink: #2a1d14; --muted: #6f5e50; --line: #e3d3bd; --soft: #efe2cf; --ok: #3f6b3a; --shadow: 0 1px 2px rgba(60,30,10,.06), 0 8px 28px rgba(60,30,10,.08); }
+  @media (prefers-color-scheme: dark) {
+    :root { --accent: #e0a46a; --accent-ink: #1c1612; --bg: #1c1612; --paper: #28201a; --ink: #f4ece2; --muted: #b5a493; --line: #3a2f26; --soft: #32281f; --ok: #9cc58f; --shadow: 0 0 0 1px var(--line); }
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--ink); font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif; line-height: 1.5; -webkit-font-smoothing: antialiased; padding-bottom: 6rem; }
+  .serif, h1, h2, h3 { font-family: ui-serif, "New York", Georgia, serif; }
+  a { color: var(--accent); font-weight: 600; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  [hidden] { display: none !important; }
+
+  header.top { display: flex; align-items: center; gap: .7rem; max-width: 46rem; margin: 0 auto; padding: 1rem 1.2rem; }
+  header.top img { width: 36px; height: 36px; border-radius: 9px; box-shadow: 0 0 0 1px var(--line); }
+  header.top a.home { font-family: ui-serif, "New York", Georgia, serif; font-size: 1.25rem; font-weight: 700; color: var(--accent); }
+  header.top .find { margin-left: auto; font-size: .95rem; }
+
+  .hero { position: relative; max-width: 46rem; margin: 0 auto; padding: 0 1.2rem; }
+  .hero figure { position: relative; border-radius: 22px; overflow: hidden; aspect-ratio: 16 / 9; box-shadow: var(--shadow); background: var(--soft); }
+  .hero img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .hero figure::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20,10,4,0) 40%, rgba(20,10,4,.62)); }
+  .hero .over { position: absolute; left: 2.6rem; right: 2.6rem; bottom: 1.3rem; color: #fffaf3; z-index: 1; }
+  .hero h1 { font-size: clamp(2rem, 7vw, 3.1rem); line-height: 1.05; letter-spacing: -.01em; }
+  .hero p { margin-top: .35rem; font-size: clamp(.95rem, 3.4vw, 1.1rem); opacity: .92; }
+
+  main { max-width: 46rem; margin: 0 auto; padding: 0 1.2rem; }
+  .step { margin-top: 2.4rem; }
+  .step > h2 { font-size: clamp(1.45rem, 5vw, 1.8rem); color: var(--accent); line-height: 1.15; display: flex; align-items: baseline; gap: .6rem; }
+  .step > h2 .n { font-family: -apple-system, system-ui, sans-serif; font-size: .8rem; font-weight: 700; color: var(--accent-ink); background: var(--accent); border-radius: 999px; width: 1.6rem; height: 1.6rem; display: inline-grid; place-items: center; transform: translateY(-.15rem); flex: none; }
+  .step > p.sub { margin-top: .3rem; color: var(--muted); }
+  .panel { background: var(--paper); border-radius: 18px; box-shadow: var(--shadow); padding: 1.2rem; margin-top: 1rem; }
+
+  /* Breads */
+  .breads { display: grid; gap: 1rem; margin-top: 1rem; grid-template-columns: 1fr; }
+  @media (min-width: 640px) { .breads { grid-template-columns: 1fr 1fr; } }
+  .bread { background: var(--paper); border-radius: 18px; box-shadow: var(--shadow); overflow: hidden; display: flex; flex-direction: column; scroll-margin-top: 1rem; transition: box-shadow .2s; }
+  .bread.in-bag { box-shadow: 0 0 0 2px var(--accent), var(--shadow); }
+  .bread .ph { aspect-ratio: 4 / 3; background: var(--soft); position: relative; overflow: hidden; }
+  .bread .ph img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s ease; }
+  .bread:hover .ph img { transform: scale(1.03); }
+  .bread .ph.blank { display: grid; place-items: center; background: radial-gradient(circle at 30% 25%, #f3e3cb, #e6cfae 70%); }
+  @media (prefers-color-scheme: dark) { .bread .ph.blank { background: radial-gradient(circle at 30% 25%, #3a2e23, #2a2018 70%); } }
+  .bread .ph.blank span { font-family: ui-serif, Georgia, serif; font-size: 3.4rem; color: var(--accent); opacity: .55; }
+  .bread .ph .tag { position: absolute; top: .7rem; left: .7rem; background: rgba(255,250,243,.92); color: #6f5e50; font-size: .75rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; padding: .25rem .6rem; border-radius: 999px; }
+  .bread .body { padding: 1rem 1.1rem 1.1rem; display: flex; flex-direction: column; gap: .35rem; flex: 1; }
+  .bread .row { display: flex; align-items: baseline; gap: .6rem; }
+  .bread h3 { font-size: 1.3rem; color: var(--accent); line-height: 1.2; flex: 1; }
+  .bread .price { font-weight: 700; font-variant-numeric: tabular-nums; font-size: 1.1rem; }
+  .bread .unit { color: var(--muted); font-size: .92rem; }
+  .bread .desc { font-size: .97rem; }
+  .bread .contains { font-size: .85rem; color: var(--muted); }
+  .bread .act { margin-top: auto; padding-top: .6rem; display: flex; align-items: center; justify-content: flex-end; min-height: 2.9rem; }
+  .bread .unavailable { margin-right: auto; font-size: .85rem; font-weight: 600; color: var(--muted); }
+
+  .add { font: inherit; font-weight: 700; border: 0; border-radius: 999px; background: var(--accent); color: var(--accent-ink); padding: .62rem 1.3rem; cursor: pointer; }
+  .add:hover { filter: brightness(1.08); }
+  .stepper { display: inline-flex; align-items: center; background: var(--soft); border-radius: 999px; padding: .2rem; }
+  .stepper button { font: inherit; font-size: 1.25rem; font-weight: 600; width: 2.4rem; height: 2.4rem; border-radius: 999px; border: 0; background: var(--paper); color: var(--accent); cursor: pointer; box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+  .stepper button:disabled { opacity: .35; cursor: default; }
+  .stepper output { min-width: 2.4rem; text-align: center; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+  /* Pickup */
+  .days { display: flex; gap: .6rem; overflow-x: auto; padding: .2rem .1rem .5rem; margin-top: 1rem; scrollbar-width: none; }
+  .day { font: inherit; flex: none; min-width: 7.4rem; text-align: left; border: 0; border-radius: 16px; background: var(--paper); box-shadow: var(--shadow); padding: .8rem 1rem; cursor: pointer; color: var(--ink); }
+  .day b { display: block; font-family: ui-serif, Georgia, serif; font-size: 1.15rem; }
+  .day small { color: var(--muted); font-size: .8rem; }
+  .day[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+  .day[aria-pressed="true"] small { color: inherit; opacity: .85; }
+  .day:disabled { opacity: .45; cursor: default; }
+  .windows { display: grid; grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); gap: .55rem; margin-top: .9rem; }
+  .win { font: inherit; border: 1.5px solid var(--line); background: var(--paper); color: var(--ink); border-radius: 12px; padding: .7rem .6rem; cursor: pointer; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .win[aria-pressed="true"] { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); color: var(--accent); }
+  .pickup-note { margin-top: 1rem; font-size: .93rem; color: var(--muted); display: flex; gap: .6rem; }
+  .pickup-note svg { flex: none; margin-top: .15rem; }
+
+  /* Details */
+  .fields { display: grid; gap: .9rem; }
+  @media (min-width: 560px) { .fields .two { display: grid; grid-template-columns: 1fr 1fr; gap: .9rem; } }
+  .fields .two { display: grid; gap: .9rem; }
+  label.f { display: block; font-weight: 600; font-size: .95rem; }
+  label.f .opt { font-weight: 500; color: var(--muted); }
+  input.t, textarea.t { display: block; width: 100%; margin-top: .3rem; font: inherit; font-size: 1rem; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: .72rem .85rem; }
+  textarea.t { resize: vertical; min-height: 4.6rem; }
+  input.t:focus, textarea.t:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: transparent; }
+  .bad input.t { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+  .msg { font-size: .88rem; font-weight: 600; color: var(--accent); margin-top: .3rem; }
+  .code-row { display: flex; gap: .5rem; }
+  .code-row input { text-transform: uppercase; }
+
+  /* Summary and pay */
+  .summary .line { display: flex; gap: .8rem; padding: .35rem 0; font-variant-numeric: tabular-nums; }
+  .summary .line span:first-child { flex: 1; }
+  .summary .line.total { border-top: 1px solid var(--line); margin-top: .4rem; padding-top: .7rem; font-weight: 700; font-size: 1.15rem; }
+  .summary .line.disc { color: var(--ok); }
+  .summary .when { margin-top: .8rem; padding: .75rem .9rem; border-radius: 12px; background: var(--soft); font-weight: 600; }
+  .summary .empty { color: var(--muted); }
+  .wallets { display: grid; gap: .6rem; margin-top: 1.1rem; }
+  #apple-pay { -webkit-appearance: -apple-pay-button; -apple-pay-button-type: plain; -apple-pay-button-style: black; height: 48px; border-radius: 12px; cursor: pointer; border: 0; width: 100%; }
+  @media (prefers-color-scheme: dark) { #apple-pay { -apple-pay-button-style: white; } }
+  #google-pay { min-height: 48px; }
+  .or { display: flex; align-items: center; gap: .8rem; color: var(--muted); font-size: .85rem; margin: 1.1rem 0 .4rem; }
+  .or::before, .or::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+  #card { min-height: 90px; margin-top: .4rem; }
+  .mock-card { margin-top: .5rem; padding: .9rem; border-radius: 12px; border: 1.5px dashed var(--line); font-size: .93rem; }
+  .mock-card select { font: inherit; margin-top: .4rem; width: 100%; padding: .5rem; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); }
+  .pay { display: block; width: 100%; margin-top: 1rem; font: inherit; font-weight: 700; font-size: 1.1rem; padding: .95rem 1rem; border: 0; border-radius: 14px; background: var(--accent); color: var(--accent-ink); cursor: pointer; }
+  .pay:hover { filter: brightness(1.08); }
+  .pay:disabled { opacity: .55; cursor: default; filter: none; }
+  .fine { margin-top: .8rem; font-size: .85rem; color: var(--muted); text-align: center; }
+  .fine svg { vertical-align: -2px; }
+  .alert { margin-top: 1rem; padding: .85rem 1rem; border-radius: 12px; background: color-mix(in srgb, var(--accent) 12%, var(--paper)); color: var(--ink); font-weight: 500; box-shadow: inset 3px 0 0 var(--accent); }
+
+  /* Bag bar (phones) */
+  .bagbar { position: fixed; left: 0; right: 0; bottom: 0; padding: .7rem 1rem calc(.7rem + env(safe-area-inset-bottom)); background: color-mix(in srgb, var(--paper) 88%, transparent); backdrop-filter: saturate(1.4) blur(14px); -webkit-backdrop-filter: saturate(1.4) blur(14px); box-shadow: 0 -1px 0 var(--line); transform: translateY(110%); transition: transform .25s ease; z-index: 10; }
+  .bagbar.show { transform: none; }
+  .bagbar a { display: flex; align-items: center; justify-content: space-between; max-width: 44rem; margin: 0 auto; background: var(--accent); color: var(--accent-ink); border-radius: 14px; padding: .85rem 1.1rem; font-weight: 700; text-decoration: none; }
+  .bagbar .count { background: var(--accent-ink); color: var(--accent); border-radius: 999px; min-width: 1.6rem; height: 1.6rem; display: inline-grid; place-items: center; font-size: .85rem; margin-right: .6rem; }
+
+  /* Closed / loading / confirmation */
+  .state { margin-top: 2rem; text-align: center; }
+  .state h2 { color: var(--accent); font-size: 1.7rem; }
+  .state p { margin-top: .6rem; color: var(--muted); max-width: 34rem; margin-left: auto; margin-right: auto; }
+  .state .btn { display: inline-block; margin-top: 1.2rem; padding: .75rem 1.4rem; border-radius: 999px; background: var(--accent); color: var(--accent-ink); font-weight: 700; }
+  .skeleton { height: 14rem; border-radius: 18px; background: linear-gradient(90deg, var(--soft), var(--paper), var(--soft)); background-size: 200% 100%; animation: shimmer 1.4s infinite; }
+  @keyframes shimmer { to { background-position: -200% 0; } }
+  .done { margin-top: 2rem; }
+  .done .check { width: 64px; height: 64px; border-radius: 999px; background: var(--ok); color: #fff; display: grid; place-items: center; margin: 0 auto; }
+  .done h2 { text-align: center; color: var(--accent); font-size: clamp(1.7rem, 6vw, 2.2rem); margin-top: .9rem; }
+  .done .lead { text-align: center; color: var(--muted); margin-top: .4rem; }
+  .done .ordercode { text-align: center; margin-top: 1rem; font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 1.5rem; font-weight: 700; letter-spacing: .08em; color: var(--ink); }
+  .done .crumb { margin-top: 1.4rem; border-radius: 18px; overflow: hidden; aspect-ratio: 16 / 7; box-shadow: var(--shadow); }
+  .done .crumb img { width: 100%; height: 100%; object-fit: cover; object-position: center 40%; display: block; }
+  .here { display: block; width: 100%; margin-top: 1rem; font: inherit; font-weight: 700; font-size: 1.15rem; padding: 1rem; border: 0; border-radius: 14px; background: var(--ok); color: #fff; cursor: pointer; }
+  .here:disabled { opacity: .6; cursor: default; }
+  .steps-list { margin-top: .6rem; padding-left: 1.2rem; }
+  .steps-list li { margin-top: .35rem; }
+  footer { max-width: 46rem; margin: 3rem auto 0; padding: 0 1.2rem; font-size: .85rem; color: var(--muted); text-align: center; }
+  footer a { color: var(--muted); font-weight: 500; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <a href="../"><img src="../icon.png" alt="" width="36" height="36"></a>
+  <a class="home" href="../">Bread is Life</a>
+  <a class="find" href="#find" id="find-link">Find my order</a>
+</header>
+
+<section class="hero" aria-label="Bread is Life">
+  <figure>
+    <img src="../photos/side.jpg" srcset="../photos/side-sm.jpg 700w, ../photos/side.jpg 1800w" sizes="(min-width: 46rem) 44rem, 100vw" alt="A Country Round sourdough loaf with a deep, blistered crust" fetchpriority="high">
+  </figure>
+  <div class="over">
+    <h1>Order for Saturday</h1>
+    <p>Naturally leavened, baked in Enfield. Curbside pickup at Don's door.</p>
+  </div>
+</section>
+
+<main>
+  <div id="loading" class="step" aria-busy="true"><div class="skeleton"></div></div>
+
+  <div id="closed" class="state" hidden>
+    <h2>Pre-orders aren't open yet</h2>
+    <p id="closed-text">Pre-orders open once the Connecticut cottage food license arrives.</p>
+    <a class="btn" href="../#form">Hear first when they open</a>
+  </div>
+
+  <div id="failed" class="state" hidden>
+    <h2>We couldn't load the menu</h2>
+    <p>Check your connection and try again. If it keeps happening, email <a href="mailto:orders@breadislife.app">orders@breadislife.app</a>.</p>
+    <a class="btn" href="" onclick="location.reload(); return false;">Try again</a>
+  </div>
+
+  <form id="checkout" novalidate hidden>
+    <section class="step" aria-labelledby="h-bread">
+      <h2 id="h-bread"><span class="n">1</span>Choose your bread</h2>
+      <p class="sub" id="pickup-blurb"></p>
+      <div class="breads" id="breads"></div>
+      <p class="sub" id="allergen-note" style="margin-top:1rem;font-size:.9rem"></p>
+    </section>
+
+    <section class="step" id="pickup" aria-labelledby="h-pickup">
+      <h2 id="h-pickup"><span class="n">2</span>Pick a Saturday and a time</h2>
+      <p class="sub">Order by Wednesday at 8 p.m. for that Saturday's bake.</p>
+      <div class="days" id="days" role="group" aria-label="Pickup day"></div>
+      <div class="windows" id="windows" role="group" aria-label="Pickup time"></div>
+      <p class="msg" id="pickup-msg" hidden>Please choose a pickup time.</p>
+      <p class="pickup-note">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 13l2-5a2 2 0 0 1 2-1h10a2 2 0 0 1 2 1l2 5v5h-3v-2H6v2H3z"/><circle cx="7.5" cy="13.5" r="1"/><circle cx="16.5" cy="13.5" r="1"/></svg>
+        <span>Curbside: pull up, tap <b>I'm here</b> on your confirmation, and we'll bring your bread out. The address is in your confirmation email.</span>
+      </p>
+    </section>
+
+    <section class="step" aria-labelledby="h-you">
+      <h2 id="h-you"><span class="n">3</span>Your details</h2>
+      <div class="panel fields">
+        <div class="two">
+          <div id="f-name"><label class="f" for="name">Name</label><input class="t" id="name" name="name" autocomplete="name" required maxlength="80"><p class="msg" hidden></p></div>
+          <div id="f-email"><label class="f" for="email">Email</label><input class="t" id="email" name="email" type="email" autocomplete="email" inputmode="email" required><p class="msg" hidden></p></div>
+        </div>
+        <div id="f-phone"><label class="f" for="phone">Mobile <span class="opt">(optional, for a text if anything changes)</span></label><input class="t" id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel"><p class="msg" hidden></p></div>
+        <div id="f-note"><label class="f" for="note">Anything we should know? <span class="opt">(optional)</span></label><textarea class="t" id="note" name="note" maxlength="500"></textarea><p class="msg" hidden></p></div>
+        <div id="f-code"><label class="f" for="code">Thank-you code <span class="opt">(optional)</span></label><input class="t" id="code" name="code" autocomplete="off" autocapitalize="characters" spellcheck="false"><p class="msg" hidden></p></div>
+      </div>
+    </section>
+
+    <section class="step" id="pay" aria-labelledby="h-pay">
+      <h2 id="h-pay"><span class="n">4</span>Review and pay</h2>
+      <div class="panel">
+        <div class="summary" id="summary" aria-live="polite"></div>
+        <div class="wallets">
+          <button type="button" id="apple-pay" aria-label="Pay with Apple Pay" hidden></button>
+          <div id="google-pay" hidden></div>
+        </div>
+        <div class="or" id="or" hidden>or pay with card</div>
+        <div id="card"></div>
+        <div id="pay-alert" class="alert" role="alert" hidden></div>
+        <button type="submit" class="pay" id="pay-btn">Pay</button>
+        <p class="fine">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+          Payments by Square. Your card details never touch our server.<br>
+          Not happy with your bread? Tell us and we'll refund you. See our <a href="#promise">promise</a>.
+        </p>
+      </div>
+    </section>
+
+    <section class="step" id="promise" aria-labelledby="h-promise">
+      <h2 id="h-promise" style="font-size:1.2rem">Our promise</h2>
+      <p class="sub">If anything about your bread isn't right, reply to your confirmation email or write to <a href="mailto:orders@breadislife.app">orders@breadislife.app</a>. We'll refund you and send a thank-you code for your next order. Need to cancel? Email us by Wednesday at 8 p.m. before your pickup for a full refund.</p>
+    </section>
+  </form>
+
+  <section id="done" class="done" hidden aria-live="polite"></section>
+
+  <section id="find" class="step" aria-labelledby="h-find">
+    <h2 id="h-find" style="font-size:1.3rem">Find my order</h2>
+    <p class="sub">Use the order number and email from your confirmation.</p>
+    <form class="panel fields" id="find-form" novalidate>
+      <div class="two">
+        <div><label class="f" for="find-code">Order number</label><input class="t" id="find-code" placeholder="BIL-XXXXX" autocapitalize="characters" spellcheck="false" required></div>
+        <div><label class="f" for="find-email">Email</label><input class="t" id="find-email" type="email" autocomplete="email" required></div>
+      </div>
+      <p class="msg" id="find-msg" hidden></p>
+      <button class="pay" type="submit" style="margin-top:0">Find my order</button>
+    </form>
+  </section>
+</main>
+
+<div class="bagbar" id="bagbar"><a href="#pickup"><span><span class="count" id="bag-count">0</span>Continue</span><span id="bag-total">$0</span></a></div>
+
+<footer>Bread is Life · Don Bonaddio · Enfield, CT · <a href="mailto:orders@breadislife.app">orders@breadislife.app</a></footer>
+
+<script>
+(() => {
+  'use strict';
+  const LOCAL = ['localhost', '127.0.0.1'].includes(location.hostname);
+  const API = LOCAL ? 'http://127.0.0.1:8787' : 'https://breadislife-orders.donbonaddio.workers.dev';
+  const TZ = 'America/New_York';
+  // Photos from the test bakes. Breads without one yet get a monogram tile.
+  const PHOTOS = { country: { src: '../photos/top-sm.jpg', alt: 'Country Round from above, showing the scored ear' } };
+
+  const $ = (s, r = document) => r.querySelector(s);
+  const el = (tag, attrs = {}, ...kids) => {
+    const n = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs)) {
+      if (k === 'on') for (const [ev, fn] of Object.entries(v)) n.addEventListener(ev, fn);
+      else if (v === true) n.setAttribute(k, '');
+      else if (v !== false && v != null) n.setAttribute(k, v);
+    }
+    for (const k of kids) if (k != null) n.append(k);
+    return n;
+  };
+  const money = c => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: c % 100 ? 2 : 0 }).format(c / 100);
+  const dayName = (iso, opts) => new Intl.DateTimeFormat('en-US', { timeZone: 'UTC', ...opts }).format(new Date(iso + 'T12:00:00Z'));
+  const longDay = iso => dayName(iso, { weekday: 'long', month: 'long', day: 'numeric' });
+
+  async function api(path, body) {
+    let res;
+    try {
+      res = await fetch(API + path, body ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : {});
+    } catch {
+      const e = new Error('We couldn’t reach the bakery. Check your connection and try again.'); e.network = true; throw e;
+    }
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) { const e = new Error(data.error || 'Something went wrong. Please try again.'); e.field = data.field; e.status = res.status; throw e; }
+    return data;
+  }
+
+  // ---------- state ----------
+  const state = { menu: null, days: [], bag: {}, day: null, pickupAt: null, config: null, pay: null, busy: false, key: null };
+  const SAVED = 'bil-bag-v1';
+  try { Object.assign(state.bag, JSON.parse(sessionStorage.getItem(SAVED) || '{}')); } catch {}
+  const save = () => sessionStorage.setItem(SAVED, JSON.stringify(state.bag));
+  const items = () => state.menu.items.filter(i => i.orderable);
+  const bagLines = () => items().filter(i => state.bag[i.id] > 0).map(i => ({ item: i, qty: state.bag[i.id] }));
+  const loaves = () => bagLines().reduce((n, l) => n + l.qty, 0);
+  const subtotal = () => bagLines().reduce((n, l) => n + l.qty * l.item.priceCents, 0);
+  const newKey = () => (crypto.randomUUID ? crypto.randomUUID() : Array.from(crypto.getRandomValues(new Uint8Array(16)), b => b.toString(16).padStart(2, '0')).join(''));
+
+  // ---------- breads ----------
+  function renderBreads() {
+    const box = $('#breads');
+    box.replaceChildren(...state.menu.items.map(item => {
+      const photo = PHOTOS[item.id];
+      const ph = photo
+        ? el('div', { class: 'ph' }, el('img', { src: photo.src, alt: photo.alt, loading: 'lazy', width: 700, height: 525 }))
+        : el('div', { class: 'ph blank', 'aria-hidden': 'true' }, el('span', {}, item.name[0]));
+      if (item.id === 'country') ph.append(el('span', { class: 'tag' }, 'Signature'));
+      const act = el('div', { class: 'act', id: `act-${item.id}` });
+      return el('article', { class: 'bread', id: item.id, 'aria-label': item.name },
+        ph,
+        el('div', { class: 'body' },
+          el('div', { class: 'row' }, el('h3', {}, item.name), el('span', { class: 'price' }, money(item.priceCents))),
+          el('p', { class: 'unit' }, item.unit),
+          el('p', { class: 'desc' }, item.description),
+          el('p', { class: 'contains' }, 'Contains: ' + item.allergens.join(', ')),
+          act));
+    }));
+    state.menu.items.forEach(renderAction);
+  }
+
+  function renderAction(item) {
+    const act = $(`#act-${item.id}`);
+    const card = act.closest('.bread');
+    const qty = state.bag[item.id] || 0;
+    card.classList.toggle('in-bag', qty > 0);
+    if (!item.orderable) {
+      act.replaceChildren(el('span', { class: 'unavailable' }, item.pendingApproval ? 'Awaiting state approval' : 'Not available this week'));
+      return;
+    }
+    if (!qty) {
+      act.replaceChildren(el('button', { type: 'button', class: 'add', 'aria-label': `Add ${item.name} to bag`, on: { click: () => setQty(item, 1) } }, 'Add'));
+      return;
+    }
+    act.replaceChildren(el('div', { class: 'stepper', role: 'group', 'aria-label': `${item.name} quantity` },
+      el('button', { type: 'button', 'aria-label': `One fewer ${item.name}`, on: { click: () => setQty(item, qty - 1) } }, '−'),
+      el('output', { 'aria-live': 'polite' }, String(qty)),
+      el('button', { type: 'button', 'aria-label': `One more ${item.name}`, disabled: qty >= 6, on: { click: () => setQty(item, qty + 1) } }, '+')));
+  }
+
+  function setQty(item, n) {
+    const hadFocus = document.activeElement?.closest(`#act-${item.id}`);
+    if (n > 0) state.bag[item.id] = Math.min(6, n); else delete state.bag[item.id];
+    save(); renderAction(item); refresh();
+    if (hadFocus) ($(`#act-${item.id} button:last-child`) || $(`#act-${item.id} button`))?.focus();
+  }
+
+  // ---------- pickup ----------
+  function renderDays() {
+    const box = $('#days');
+    if (!state.days.length) { box.replaceChildren(el('p', { class: 'sub' }, 'No Saturdays are open right now. Please check back soon.')); return; }
+    if (!state.day || !state.days.find(d => d.date === state.day && !d.soldOut)) state.day = (state.days.find(d => !d.soldOut) || {}).date || null;
+    box.replaceChildren(...state.days.map(d => el('button', {
+      type: 'button', class: 'day', 'aria-pressed': String(d.date === state.day), disabled: d.soldOut,
+      on: { click: () => { state.day = d.date; state.pickupAt = null; renderDays(); refresh(); } },
+    }, el('b', {}, dayName(d.date, { weekday: 'short', month: 'short', day: 'numeric' })),
+       el('small', {}, d.soldOut ? 'Sold out' : d.loavesLeft <= 8 ? `${d.loavesLeft} loaves left` : `Order by ${dayName(addDaysIso(d.date, -3), { weekday: 'short' })} 8 p.m.`))));
+    const day = state.days.find(d => d.date === state.day);
+    $('#windows').replaceChildren(...(day ? day.windows.map(w => el('button', {
+      type: 'button', class: 'win', 'aria-pressed': String(w.start === state.pickupAt),
+      on: { click: () => { state.pickupAt = w.start; $('#pickup-msg').hidden = true; renderDays(); refresh(); } },
+    }, w.label)) : []));
+  }
+  const addDaysIso = (iso, n) => { const d = new Date(iso + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
+  const chosenWindow = () => { const d = state.days.find(x => x.date === state.day); const w = d?.windows.find(x => x.start === state.pickupAt); return w ? { day: d, w } : null; };
+
+  // ---------- summary ----------
+  function refresh() {
+    if (!state.menu) return;
+    const lines = bagLines(), n = loaves(), sub = subtotal();
+    $('#bag-count').textContent = n;
+    $('#bag-total').textContent = money(sub);
+    $('#bagbar').classList.toggle('show', n > 0 && !state.payVisible && !state.done);
+    const s = $('#summary');
+    if (!lines.length) { s.replaceChildren(el('p', { class: 'empty' }, 'Your bag is empty. Add a loaf above.')); }
+    else {
+      const cw = chosenWindow();
+      s.replaceChildren(
+        ...lines.map(l => el('div', { class: 'line' }, el('span', {}, `${l.qty} × ${l.item.name}`), el('span', {}, money(l.qty * l.item.priceCents)))),
+        el('div', { class: 'line total' }, el('span', {}, 'Total'), el('span', {}, money(sub))),
+        el('p', { class: 'when' }, cw ? `Curbside pickup ${longDay(cw.day.date)}, ${cw.w.label}` : 'Choose a pickup time above.'));
+    }
+    $('#pay-btn').textContent = sub ? `Pay ${money(sub)}` : 'Pay';
+    state.pay?.update(sub);
+  }
+
+  // ---------- payments ----------
+  async function setupPayments() {
+    const cfg = state.config;
+    if (cfg.environment === 'mock') {
+      $('#card').replaceChildren(el('div', { class: 'mock-card' },
+        el('b', {}, 'Local preview: no real card form.'),
+        el('label', { class: 'f', for: 'mock-outcome' }, 'Pretend the card is…'),
+        el('select', { id: 'mock-outcome' },
+          el('option', { value: 'cnon:card-nonce-ok' }, 'Approved'),
+          el('option', { value: 'cnon:card-nonce-declined' }, 'Declined'),
+          el('option', { value: 'cnon:card-nonce-rejected-cvv' }, 'Wrong security code'),
+          el('option', { value: 'cnon:card-nonce-rejected-postalcode' }, 'Wrong ZIP'))));
+      state.pay = { tokenizeCard: async () => $('#mock-outcome').value, update() {} };
+      return;
+    }
+    await loadScript(cfg.environment === 'production' ? 'https://web.squarecdn.com/v1/square.js' : 'https://sandbox.web.squarecdn.com/v1/square.js');
+    const payments = window.Square.payments(cfg.applicationId, cfg.locationId);
+    const dark = matchMedia('(prefers-color-scheme: dark)').matches;
+    const card = await payments.card({ style: {
+      input: { fontSize: '16px', color: dark ? '#f4ece2' : '#2a1d14' },
+      'input::placeholder': { color: dark ? '#b5a493' : '#6f5e50' },
+      '.input-container': { borderColor: dark ? '#3a2f26' : '#e3d3bd', borderRadius: '12px' },
+      '.input-container.is-focus': { borderColor: dark ? '#e0a46a' : '#8a4b1f' },
+      '.message-text': { color: dark ? '#b5a493' : '#6f5e50' },
+    } });
+    await card.attach('#card');
+    const amount = () => (subtotal() / 100).toFixed(2);
+    const request = payments.paymentRequest({ countryCode: 'US', currencyCode: 'USD', total: { amount: amount(), label: 'Bread is Life' } });
+    const verify = () => {
+      const [givenName, ...rest] = $('#name').value.trim().split(/\s+/);
+      return { amount: amount(), currencyCode: 'USD', intent: 'CHARGE', customerInitiated: true, sellerKeyedIn: false,
+        billingContact: { givenName, familyName: rest.join(' '), email: $('#email').value.trim() } };
+    };
+    const token = async method => {
+      const r = await method.tokenize(method === card ? verify() : undefined);
+      if (r.status === 'OK') return r.token;
+      if (r.status === 'Cancel') return null;
+      const e = new Error(r.errors?.[0]?.message || 'Please check your card details.');
+      e.inline = method === card; // Square's card form already shows the problem under the field
+      throw e;
+    };
+    state.pay = { tokenizeCard: () => token(card), update: () => { try { request.update({ total: { amount: amount(), label: 'Bread is Life' } }); } catch {} } };
+
+    try {
+      const applePay = await payments.applePay(request);
+      const b = $('#apple-pay'); b.hidden = false; $('#or').hidden = false;
+      b.addEventListener('click', () => submit(() => token(applePay)));
+    } catch { /* not on an Apple Pay device */ }
+    try {
+      const googlePay = await payments.googlePay(request);
+      await googlePay.attach('#google-pay', { buttonColor: dark ? 'white' : 'black', buttonSizeMode: 'fill', buttonType: 'plain' });
+      const g = $('#google-pay'); g.hidden = false; $('#or').hidden = false;
+      g.addEventListener('click', () => submit(() => token(googlePay)));
+    } catch { /* not available */ }
+  }
+  const loadScript = src => new Promise((ok, fail) => { const s = el('script', { src }); s.onload = ok; s.onerror = () => fail(new Error('The payment form couldn’t load.')); document.head.append(s); });
+
+  // ---------- submit ----------
+  function fieldError(field, message) {
+    const box = $(`#f-${field}`);
+    if (!box) return false;
+    box.classList.add('bad');
+    const m = $('.msg', box); m.textContent = message; m.hidden = false;
+    return box;
+  }
+  function clearErrors() {
+    document.querySelectorAll('.bad').forEach(b => { b.classList.remove('bad'); $('.msg', b).hidden = true; });
+    $('#pay-alert').hidden = true; $('#pickup-msg').hidden = true;
+  }
+  function alertPay(msg) { const a = $('#pay-alert'); a.textContent = msg; a.hidden = false; a.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+
+  function checkLocally() {
+    if (!loaves()) { $('#breads').scrollIntoView({ behavior: 'smooth' }); return alertPay('Your bag is empty. Add a loaf to continue.'), false; }
+    if (!chosenWindow()) { $('#pickup-msg').hidden = false; $('#pickup').scrollIntoView({ behavior: 'smooth' }); return false; }
+    const name = $('#name').value.trim(), email = $('#email').value.trim();
+    let first = null;
+    if (name.length < 2) first = first || fieldError('name', 'Please enter your name.');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) first = first || fieldError('email', 'Please enter a valid email address.');
+    const digits = $('#phone').value.replace(/\D/g, '');
+    if (digits && !(digits.length === 10 || (digits.length === 11 && digits[0] === '1'))) first = first || fieldError('phone', 'Please enter a 10-digit number, or leave it blank.');
+    if (first) { first.scrollIntoView({ block: 'center', behavior: 'smooth' }); $('input,textarea', first).focus({ preventScroll: true }); return false; }
+    return true;
+  }
+
+  async function submit(getToken) {
+    if (state.busy) return;
+    clearErrors();
+    if (!checkLocally()) return;
+    const btn = $('#pay-btn');
+    state.busy = true; btn.disabled = true; btn.textContent = 'Processing…';
+    try {
+      const sourceId = await getToken();
+      if (!sourceId) return; // wallet sheet closed
+      state.key ||= newKey();
+      const order = await api('/orders', {
+        idempotencyKey: state.key,
+        items: bagLines().map(l => ({ id: l.item.id, qty: l.qty })),
+        pickupAt: state.pickupAt,
+        customer: { name: $('#name').value, email: $('#email').value, phone: $('#phone').value },
+        note: $('#note').value,
+        code: $('#code').value.trim() || undefined,
+        sourceId,
+      });
+      state.key = null;
+      state.bag = {};
+      sessionStorage.removeItem(SAVED);
+      remember(order);
+      showDone(order, true);
+    } catch (err) {
+      // A network failure might have gone through: keep the key so retrying can't charge twice.
+      if (!err.network) state.key = null;
+      if (err.status === 409 && err.field === 'pickupAt') await reloadDays();
+      if (err.inline) $('#card').scrollIntoView({ block: 'center', behavior: 'smooth' });
+      else if (!(err.field && fieldError(err.field, err.message))) alertPay(err.message);
+      else $(`#f-${err.field}`).scrollIntoView({ block: 'center', behavior: 'smooth' });
+    } finally {
+      state.busy = false; btn.disabled = false; refresh();
+    }
+  }
+
+  async function reloadDays() {
+    try { const m = await api('/menu'); state.days = m.pickupDays; state.pickupAt = null; renderDays(); } catch {}
+  }
+
+  // ---------- confirmation and "I'm here" ----------
+  const MINE = 'bil-orders-v1';
+  function remember(o) {
+    try {
+      const all = JSON.parse(localStorage.getItem(MINE) || '[]').filter(x => x.code !== o.code);
+      all.unshift({ code: o.code, email: o.email, pickupDate: o.pickupDate });
+      localStorage.setItem(MINE, JSON.stringify(all.slice(0, 10)));
+    } catch {}
+  }
+  function windowText(o) {
+    if (o.pickupLabel) return o.pickupLabel;
+    const t = new Date(o.pickupAt);
+    const f = d => new Intl.DateTimeFormat('en-US', { timeZone: TZ, hour: 'numeric', minute: '2-digit' }).format(d);
+    return `${f(t)}–${f(new Date(t.getTime() + 30 * 60000))}`;
+  }
+  const todayInEnfield = () => new Intl.DateTimeFormat('en-CA', { timeZone: TZ }).format(new Date());
+
+  function showDone(o, fresh) {
+    $('#checkout').hidden = true; $('#loading').hidden = true; $('#closed').hidden = true; $('#find').hidden = true;
+    state.done = true;
+    $('#bagbar').classList.remove('show');
+    document.querySelector('.hero .over p').hidden = true;
+    document.querySelector('.hero h1').textContent = fresh ? 'Thank you!' : 'Your order';
+    const status = { PREPARED: 'Ready for pickup', COMPLETED: 'Picked up', CANCELED: 'Canceled' }[o.fulfillment] || (o.status === 'refunded' ? 'Refunded' : 'Confirmed');
+    const isToday = o.pickupDate === todayInEnfield();
+    const canArrive = isToday && o.status === 'paid' && !['COMPLETED', 'CANCELED'].includes(o.fulfillment);
+    const box = $('#done');
+    const hereBtn = el('button', { type: 'button', class: 'here', disabled: Boolean(o.arrivedAt) }, o.arrivedAt ? 'We know you’re here. Bringing it out!' : 'I’m here');
+    hereBtn.addEventListener('click', async () => {
+      hereBtn.disabled = true; hereBtn.textContent = 'Letting us know…';
+      try { await api('/orders/arrived', { code: o.code, email: o.email }); hereBtn.textContent = 'We know you’re here. Bringing it out!'; }
+      catch (e) { hereBtn.disabled = false; hereBtn.textContent = 'I’m here'; alert(e.message); }
+    });
+    box.replaceChildren(
+      el('div', { class: 'check', 'aria-hidden': 'true' }, svgCheck()),
+      el('h2', {}, fresh ? `See you ${dayName(o.pickupDate, { weekday: 'long' })}, ${o.name.split(' ')[0]}` : status),
+      el('p', { class: 'lead' }, fresh ? `A confirmation is on its way to ${o.email}.` : `${o.name} · ${o.email}`),
+      el('p', { class: 'ordercode', 'aria-label': `Order number ${o.code.split('').join(' ')}` }, o.code),
+      el('div', { class: 'crumb' }, el('img', { src: '../photos/crumb-sm.jpg', alt: 'The open crumb of a sliced Country Round' })),
+      el('div', { class: 'panel summary' },
+        el('p', { class: 'when' }, `Curbside pickup ${longDay(o.pickupDate)}, ${windowText(o)}`),
+        ...o.items.map(i => el('div', { class: 'line' }, el('span', {}, `${i.qty} × ${i.name}`), el('span', {}, money(i.qty * i.price_cents)))),
+        o.discountCents ? el('div', { class: 'line disc' }, el('span', {}, 'Thank-you code'), el('span', {}, '−' + money(o.discountCents))) : null,
+        el('div', { class: 'line total' }, el('span', {}, o.status === 'refunded' ? 'Refunded' : 'Paid'), el('span', {}, money(o.totalCents))),
+        canArrive ? hereBtn : null,
+        el('ol', { class: 'steps-list' },
+          el('li', {}, 'The pickup address is in your confirmation email.'),
+          el('li', {}, isToday ? 'Pull up out front and tap “I’m here.” We’ll bring your bread to the car.' : 'On pickup day, come back to this page (or open your email) and tap “I’m here” when you pull up.'),
+          el('li', {}, 'Something not right? Email orders@breadislife.app and we’ll make it right.'))),
+      el('p', { class: 'fine' }, el('a', { href: './' }, 'Place another order')));
+    box.hidden = false;
+    history.replaceState(null, '', `?order=${encodeURIComponent(o.code)}`);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  function svgCheck() {
+    const ns = 'http://www.w3.org/2000/svg';
+    const s = document.createElementNS(ns, 'svg'); s.setAttribute('width', '30'); s.setAttribute('height', '30'); s.setAttribute('viewBox', '0 0 24 24');
+    s.setAttribute('fill', 'none'); s.setAttribute('stroke', 'currentColor'); s.setAttribute('stroke-width', '3'); s.setAttribute('stroke-linecap', 'round');
+    const p = document.createElementNS(ns, 'path'); p.setAttribute('d', 'M5 12.5l4.5 4.5L19 7.5'); s.append(p); return s;
+  }
+
+  $('#find-form').addEventListener('submit', async e => {
+    e.preventDefault();
+    const m = $('#find-msg'); m.hidden = true;
+    try { showDone(await api('/orders/lookup', { code: $('#find-code').value, email: $('#find-email').value }), false); }
+    catch (err) { m.textContent = err.message; m.hidden = false; }
+  });
+
+  // ---------- start ----------
+  $('#checkout').addEventListener('submit', e => { e.preventDefault(); submit(() => state.pay.tokenizeCard()); });
+  $('#checkout').addEventListener('input', e => { const b = e.target.closest('.bad'); if (b) { b.classList.remove('bad'); $('.msg', b).hidden = true; } });
+  new IntersectionObserver(([en]) => { state.payVisible = en.isIntersecting; refresh(); }, { rootMargin: '0px 0px -30% 0px' }).observe($('#pay'));
+
+  async function start() {
+    // Returning from a confirmation link: ?order=BIL-XXXXX, matched to an order this browser placed.
+    const qs = new URLSearchParams(location.search);
+    const want = qs.get('order'), token = qs.get('t');
+    if (want && token) {
+      // From the confirmation email: the signed link opens the order on any device.
+      try { const o = await api('/orders/lookup', { code: want, token }); remember(o); showDone(o, false); return; }
+      catch { $('#find-code').value = want; }
+    } else if (want) {
+      try {
+        const mine = JSON.parse(localStorage.getItem(MINE) || '[]').find(x => x.code === want.toUpperCase());
+        if (mine) { showDone(await api('/orders/lookup', mine), false); return; }
+        $('#find-code').value = want;
+      } catch {}
+    }
+    try {
+      const [menu, config] = await Promise.all([api('/menu'), api('/config')]);
+      state.menu = menu; state.days = menu.pickupDays; state.config = config;
+      $('#loading').hidden = true;
+      if (!menu.preordersOpen || !items().length) { $('#closed-text').textContent = menu.status || ''; $('#closed').hidden = false; return; }
+      for (const id of Object.keys(state.bag)) if (!items().some(i => i.id === id)) delete state.bag[id];
+      $('#pickup-blurb').textContent = 'Every loaf is shaped by hand and baked fresh for Saturday pickup.';
+      $('#allergen-note').textContent = menu.allergenNote || '';
+      renderBreads(); renderDays(); refresh();
+      $('#checkout').hidden = false;
+      if (location.hash && $(location.hash)) $(location.hash).scrollIntoView();
+      await setupPayments().catch(err => alertPay(`${err.message} Please reload the page, or email orders@breadislife.app.`));
+    } catch (err) {
+      $('#loading').hidden = true; $('#failed').hidden = false;
+    }
+  }
+  start();
+})();
+</script>
+</body>
+</html>

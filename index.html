@@ -334,7 +334,7 @@
 })();
 </script>
 <script>
-// Pre-orders through Square Online. Shown only when menu.json has "preordersOpen": true and an "orderUrl".
+// Pre-orders. Shown only when menu.json has "preordersOpen": true. Orders go to /order/ (our own checkout).
 (() => {
   const el = (tag, attrs = {}, text) => {
     const n = document.createElement(tag);
@@ -342,22 +342,21 @@
     if (text) n.textContent = text;
     return n;
   };
-  const safe = u => { try { return new URL(u).protocol === 'https:' ? u : null; } catch { return null; } };
   const money = n => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: Number.isInteger(n) ? 0 : 2 }).format(n);
   const link = (cls, href, text, label) => {
-    const a = el('a', { class: cls, href, target: '_blank', rel: 'noopener' }, text);
+    const a = el('a', href.startsWith('http') ? { class: cls, href, target: '_blank', rel: 'noopener' } : { class: cls, href }, text);
     if (label) a.setAttribute('aria-label', label);
     return a;
   };
 
   fetch('menu.json', { cache: 'no-cache' }).then(r => r.json()).then(m => {
-    const orderUrl = safe(m.orderUrl);
-    if (!m.preordersOpen || !orderUrl) return;
+    const orderUrl = 'order/';
+    if (!m.preordersOpen) return;
     const box = document.getElementById('order-menu');
     box.append(
       link('main', orderUrl, 'Pre-order for Saturday pickup'),
       el('p', { class: 'info' }, m.pickup),
-      el('p', { class: 'info' }, 'Pay online, then pick up at my door in Enfield. No shipping or delivery services.'));
+      el('p', { class: 'info' }, 'Pay online, then pick up curbside at my door in Enfield. No shipping or delivery.'));
     for (const item of m.items) {
       const card = el('article', { class: 'item' });
       const top = el('div', { class: 'top' });
@@ -365,7 +364,7 @@
       const foot = el('div', { class: 'foot' });
       foot.append(el('span', { class: 'contains' }, 'Contains: ' + item.allergens.join(', ')));
       if (item.pendingApproval) foot.append(el('span', { class: 'pending' }, 'Awaiting state approval'));
-      else foot.append(link('buy', safe(item.orderUrl) || orderUrl, 'Order', `Order ${item.name}`));
+      else foot.append(link('buy', `${orderUrl}#${encodeURIComponent(item.id)}`, 'Order', `Order ${item.name}`));
       card.append(top, el('p', { class: 'unit' }, item.unit), el('p', { class: 'desc' }, item.description), foot);
       box.append(card);
     }
