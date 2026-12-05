@@ -3,3 +3,6 @@ exclude:
   - print
   - README.md
   - tools
+# Apple Pay domain verification lives in .well-known (Jekyll skips dot-folders unless listed).
+include:
+  - .well-known
