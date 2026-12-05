@@ -149,6 +149,21 @@
   .here { display: block; width: 100%; margin-top: 1rem; font: inherit; font-weight: 700; font-size: 1.15rem; padding: 1rem; border: 0; border-radius: 14px; background: var(--ok); color: #fff; cursor: pointer; }
   .here:disabled { opacity: .6; cursor: default; }
   .steps-list { margin-top: .6rem; padding-left: 1.2rem; }
+  .service { margin-top: 1rem; }
+  .service h3 { font-size: 1.15rem; color: var(--accent); }
+  .reasons { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: .7rem; }
+  .reasons label { cursor: pointer; }
+  .reasons input { position: absolute; opacity: 0; pointer-events: none; }
+  .reasons span { display: inline-block; padding: .5rem .85rem; border-radius: 999px; border: 1.5px solid var(--line); background: var(--paper); font-weight: 600; font-size: .93rem; }
+  .reasons input:checked + span { border-color: var(--accent); color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+  .reasons input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .outcome { margin-top: 1rem; padding: .9rem 1rem; border-radius: 12px; background: var(--soft); line-height: 1.5; }
+  .linkish { font: inherit; background: none; border: 0; color: var(--muted); text-decoration: underline; cursor: pointer; padding: .3rem 0; }
+  .confirm-row { display: flex; gap: .6rem; flex-wrap: wrap; margin-top: .8rem; }
+  .confirm-row button { flex: 1; min-width: 9rem; font: inherit; font-weight: 700; padding: .8rem 1rem; border-radius: 12px; border: 0; cursor: pointer; }
+  .confirm-row .yes { background: var(--accent); color: var(--accent-ink); }
+  .confirm-row .no { background: var(--soft); color: var(--ink); }
+  .done .check.muted { background: var(--muted); }
   .steps-list li { margin-top: .35rem; }
   footer { max-width: 46rem; margin: 3rem auto 0; padding: 0 1.2rem; font-size: .85rem; color: var(--muted); text-align: center; }
   footer a { color: var(--muted); font-weight: 500; }
@@ -243,7 +258,7 @@
 
     <section class="step" id="promise" aria-labelledby="h-promise">
       <h2 id="h-promise" style="font-size:1.2rem">Our promise</h2>
-      <p class="sub">If anything about your bread isn't right, reply to your confirmation email or write to <a href="mailto:orders@breadislife.app">orders@breadislife.app</a>. We'll refund you and send a thank-you code for your next order. Need to cancel? Email us by Wednesday at 8 p.m. before your pickup for a full refund.</p>
+      <p class="sub">If anything about your bread isn't right, tap “Something not right?” on your order, reply to your confirmation email, or write to <a href="mailto:orders@breadislife.app">orders@breadislife.app</a>. We'll refund you and send a thank-you code for your next order. Need to cancel? Open your order (the link is in your confirmation email) and tap Cancel any time before Wednesday at 8 p.m. for a full refund.</p>
     </section>
   </form>
 
@@ -548,36 +563,107 @@
     $('#bagbar').classList.remove('show');
     document.querySelector('.hero .over p').hidden = true;
     document.querySelector('.hero h1').textContent = fresh ? 'Thank you!' : 'Your order';
-    const status = { PREPARED: 'Ready for pickup', COMPLETED: 'Picked up', CANCELED: 'Canceled' }[o.fulfillment] || (o.status === 'refunded' ? 'Refunded' : 'Confirmed');
+    const who = { code: o.code, email: o.email };
+    const closed = o.status === 'canceled' || o.status === 'refunded';
+    const status = o.status === 'canceled' ? 'Canceled' : o.status === 'refunded' ? 'Refunded'
+      : ({ PREPARED: 'Ready for pickup', COMPLETED: 'Picked up' }[o.fulfillment] || 'Confirmed');
     const isToday = o.pickupDate === todayInEnfield();
     const canArrive = isToday && o.status === 'paid' && !['COMPLETED', 'CANCELED'].includes(o.fulfillment);
     const box = $('#done');
     const hereBtn = el('button', { type: 'button', class: 'here', disabled: Boolean(o.arrivedAt) }, o.arrivedAt ? 'We know you’re here. Bringing it out!' : 'I’m here');
     hereBtn.addEventListener('click', async () => {
       hereBtn.disabled = true; hereBtn.textContent = 'Letting us know…';
-      try { await api('/orders/arrived', { code: o.code, email: o.email }); hereBtn.textContent = 'We know you’re here. Bringing it out!'; }
+      try { await api('/orders/arrived', who); hereBtn.textContent = 'We know you’re here. Bringing it out!'; }
       catch (e) { hereBtn.disabled = false; hereBtn.textContent = 'I’m here'; alert(e.message); }
     });
+    const lead = fresh ? `A confirmation is on its way to ${o.email}.`
+      : o.status === 'canceled' ? `Refunded ${money(o.totalCents)} to your card. It usually shows up within 5 to 10 business days.`
+      : o.status === 'refunded' ? `Refunded ${money(o.totalCents)} to your card, and a thank-you code is in your email.`
+      : `${o.name} · ${o.email}`;
     box.replaceChildren(
-      el('div', { class: 'check', 'aria-hidden': 'true' }, svgCheck()),
+      el('div', { class: closed ? 'check muted' : 'check', 'aria-hidden': 'true' }, svgCheck()),
       el('h2', {}, fresh ? `See you ${dayName(o.pickupDate, { weekday: 'long' })}, ${o.name.split(' ')[0]}` : status),
-      el('p', { class: 'lead' }, fresh ? `A confirmation is on its way to ${o.email}.` : `${o.name} · ${o.email}`),
+      el('p', { class: 'lead' }, lead),
       el('p', { class: 'ordercode', 'aria-label': `Order number ${o.code.split('').join(' ')}` }, o.code),
       el('div', { class: 'crumb' }, el('img', { src: '../photos/crumb-sm.jpg', alt: 'The open crumb of a sliced Country Round' })),
       el('div', { class: 'panel summary' },
-        el('p', { class: 'when' }, `Curbside pickup ${longDay(o.pickupDate)}, ${windowText(o)}`),
+        el('p', { class: 'when' }, `${closed ? 'Was for' : 'Curbside pickup'} ${longDay(o.pickupDate)}, ${windowText(o)}`),
         ...o.items.map(i => el('div', { class: 'line' }, el('span', {}, `${i.qty} × ${i.name}`), el('span', {}, money(i.qty * i.price_cents)))),
         o.discountCents ? el('div', { class: 'line disc' }, el('span', {}, 'Thank-you code'), el('span', {}, '−' + money(o.discountCents))) : null,
-        el('div', { class: 'line total' }, el('span', {}, o.status === 'refunded' ? 'Refunded' : 'Paid'), el('span', {}, money(o.totalCents))),
+        el('div', { class: 'line total' }, el('span', {}, closed ? 'Refunded' : 'Paid'), el('span', {}, money(o.totalCents))),
         canArrive ? hereBtn : null,
-        el('ol', { class: 'steps-list' },
+        closed ? null : el('ol', { class: 'steps-list' },
           el('li', {}, 'The pickup address is in your confirmation email.'),
-          el('li', {}, isToday ? 'Pull up out front and tap “I’m here.” We’ll bring your bread to the car.' : 'On pickup day, come back to this page (or open your email) and tap “I’m here” when you pull up.'),
-          el('li', {}, 'Something not right? Email orders@breadislife.app and we’ll make it right.'))),
-      el('p', { class: 'fine' }, el('a', { href: './' }, 'Place another order')));
+          el('li', {}, isToday ? 'Pull up out front and tap “I’m here.” We’ll bring your bread to the car.' : 'On pickup day, come back to this page (or open your email) and tap “I’m here” when you pull up.')),
+        serviceSection(o, who)),
+      el('p', { class: 'fine' }, el('a', { href: './' }, closed ? 'Order again' : 'Place another order')));
     box.hidden = false;
     history.replaceState(null, '', `?order=${encodeURIComponent(o.code)}`);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (!state.keepScroll) window.scrollTo({ top: 0, behavior: 'smooth' });
+    state.keepScroll = false;
+  }
+
+  // Cancel (until Wednesday 8 p.m.) and "Something not right?" (pickup day to a week after).
+  function serviceSection(o, who) {
+    const wrap = el('div', { class: 'service', id: 'service' });
+    if (o.complaint === 'pending' || o.complaint === 'reviewed') {
+      wrap.append(el('p', { class: 'outcome' }, 'Thank you for telling us. Don is looking at it personally and will email you within a day.'));
+    } else if (o.complaint === 'refunded' && o.status === 'refunded') {
+      wrap.append(el('p', { class: 'outcome' }, 'We’re sorry your bread wasn’t right, and thank you for telling us. We hope to bake you a better one soon.'));
+    }
+    if (o.canReport) wrap.append(reportForm(o, who));
+    if (o.canCancel) wrap.append(cancelControl(o, who));
+    if (!o.canReport && !o.canCancel && !o.complaint && o.status === 'paid') {
+      wrap.append(el('p', { class: 'fine', style: 'text-align:left' }, 'Something not right? Reply to your confirmation email and we’ll make it right.'));
+    }
+    return wrap.childNodes.length ? wrap : null;
+  }
+
+  function cancelControl(o, who) {
+    const until = new Intl.DateTimeFormat('en-US', { timeZone: TZ, weekday: 'long', hour: 'numeric', minute: '2-digit' }).format(new Date(o.cancelUntil));
+    const box = el('div', {});
+    const open = el('button', { type: 'button', class: 'linkish' }, `Cancel this order (until ${until})`);
+    open.addEventListener('click', () => {
+      const msg = el('p', { class: 'msg', role: 'alert', hidden: true });
+      const yes = el('button', { type: 'button', class: 'yes' }, `Cancel and refund ${money(o.totalCents)}`);
+      const no = el('button', { type: 'button', class: 'no' }, 'Keep my order');
+      no.addEventListener('click', () => box.replaceChildren(open));
+      yes.addEventListener('click', async () => {
+        yes.disabled = no.disabled = true; yes.textContent = 'Canceling…';
+        try { const r = await api('/orders/cancel', who); showDone(r, false); }
+        catch (e) { yes.disabled = no.disabled = false; yes.textContent = `Cancel and refund ${money(o.totalCents)}`; msg.textContent = e.message; msg.hidden = false; }
+      });
+      box.replaceChildren(el('div', { class: 'outcome' },
+        el('b', {}, 'Cancel this order?'),
+        el('p', {}, `You’ll get a full refund of ${money(o.totalCents)} to your card.`),
+        el('div', { class: 'confirm-row' }, yes, no), msg));
+      yes.focus();
+    });
+    box.append(open);
+    return box;
+  }
+
+  function reportForm(o, who) {
+    const REASONS = [['quality', 'Taste or texture'], ['wrong', 'Wrong or missing item'], ['damaged', 'Damaged or stale'], ['pickup', 'Pickup'], ['other', 'Something else']];
+    const form = el('form', { class: 'outcome', novalidate: true });
+    const reasons = el('div', { class: 'reasons', role: 'radiogroup', 'aria-label': 'What went wrong?' },
+      ...REASONS.map(([v, label]) => el('label', {}, el('input', { type: 'radio', name: 'reason', value: v }), el('span', {}, label))));
+    const text = el('textarea', { class: 't', id: 'complaint-details', maxlength: 1000, placeholder: 'Tell us what happened' });
+    const msg = el('p', { class: 'msg', role: 'alert', hidden: true });
+    const send = el('button', { type: 'submit', class: 'pay', style: 'margin-top:.8rem' }, 'Send to Don');
+    form.append(el('h3', {}, 'Something not right?'), el('p', { style: 'margin-top:.3rem' }, 'Tell us and we’ll make it right.'), reasons,
+      el('label', { class: 'f sr', for: 'complaint-details' }, 'What happened'), text, msg, send);
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      msg.hidden = true;
+      const reason = form.querySelector('input[name=reason]:checked')?.value;
+      if (!reason) { msg.textContent = 'Please choose what went wrong.'; msg.hidden = false; return; }
+      if (text.value.trim().length < 3) { msg.textContent = 'Please tell us a little about what happened.'; msg.hidden = false; text.focus(); return; }
+      send.disabled = true; send.textContent = 'Sending…';
+      try { const r = await api('/orders/complaint', { ...who, reason, details: text.value }); state.keepScroll = true; showDone(r, false); $('#service')?.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+      catch (err) { send.disabled = false; send.textContent = 'Send to Don'; msg.textContent = err.message; msg.hidden = false; }
+    });
+    return form;
   }
   function svgCheck() {
     const ns = 'http://www.w3.org/2000/svg';
