@@ -169,6 +169,7 @@
   footer a { color: var(--muted); font-weight: 500; }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
+.preview-bar { position: sticky; top: 0; z-index: 50; background: #2f4a34; color: #fff; text-align: center; font-size: .85rem; padding: .5rem 1rem; }
 </style>
 </head>
 <body>
@@ -288,8 +289,16 @@
   const LOCAL = ['localhost', '127.0.0.1'].includes(location.hostname);
   const API = LOCAL ? 'http://127.0.0.1:8787' : 'https://breadislife-orders.donbonaddio.workers.dev';
   const TZ = 'America/New_York';
-  // Photos from the test bakes. Breads without one yet get a monogram tile.
+  // Photos from the test bakes. Until each bread has its own, they all use the Country Round photo.
   const PHOTOS = { country: { src: '../photos/top-sm.jpg', alt: 'Country Round from above, showing the scored ear' } };
+  const DEFAULT_PHOTO = { src: '../photos/top-sm.jpg', alt: 'A Bread is Life sourdough loaf' };
+  // Don's private test link (?preview=KEY) opens ordering for this browser tab only, while pre-orders are closed.
+  const PREVIEW = (() => {
+    const q = new URLSearchParams(location.search);
+    const p = q.get('preview');
+    if (p) { q.delete('preview'); history.replaceState(null, '', location.pathname + (q.toString() ? `?${q}` : '') + location.hash); }
+    try { if (p) sessionStorage.setItem('bil-preview', p); return p || sessionStorage.getItem('bil-preview') || ''; } catch { return p || ''; }
+  })();
 
   const $ = (s, r = document) => r.querySelector(s);
   const el = (tag, attrs = {}, ...kids) => {
@@ -309,7 +318,8 @@
   async function api(path, body) {
     let res;
     try {
-      res = await fetch(API + path, body ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : {});
+      const headers = PREVIEW ? { 'X-Preview-Key': PREVIEW } : {};
+      res = await fetch(API + path, body ? { method: 'POST', headers: { ...headers, 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : { headers });
     } catch {
       const e = new Error('We couldn’t reach the bakery. Check your connection and try again.'); e.network = true; throw e;
     }
@@ -333,10 +343,8 @@
   function renderBreads() {
     const box = $('#breads');
     box.replaceChildren(...state.menu.items.map(item => {
-      const photo = PHOTOS[item.id];
-      const ph = photo
-        ? el('div', { class: 'ph' }, el('img', { src: photo.src, alt: photo.alt, loading: 'lazy', width: 700, height: 525 }))
-        : el('div', { class: 'ph blank', 'aria-hidden': 'true' }, el('span', {}, item.name[0]));
+      const photo = PHOTOS[item.id] || DEFAULT_PHOTO;
+      const ph = el('div', { class: 'ph' }, el('img', { src: photo.src, alt: photo.alt, loading: 'lazy', width: 700, height: 525 }));
       if (item.id === 'country') ph.append(el('span', { class: 'tag' }, 'Signature'));
       const act = el('div', { class: 'act', id: `act-${item.id}` });
       return el('article', { class: 'bread', id: item.id, 'aria-label': item.name },
@@ -703,6 +711,7 @@
       const [menu, config] = await Promise.all([api('/menu'), api('/config')]);
       state.menu = menu; state.days = menu.pickupDays; state.config = config;
       $('#loading').hidden = true;
+      if (menu.preview) document.body.prepend(el('div', { class: 'preview-bar', role: 'status' }, 'Private test mode: ordering is open only for you. Charges are real.'));
       if (!menu.preordersOpen || !items().length) { $('#closed-text').textContent = menu.status || ''; $('#closed').hidden = false; return; }
       for (const id of Object.keys(state.bag)) if (!items().some(i => i.id === id)) delete state.bag[id];
       $('#pickup-blurb').textContent = 'Every loaf is shaped by hand and baked fresh for Saturday pickup.';
