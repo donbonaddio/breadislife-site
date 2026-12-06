@@ -23,7 +23,7 @@ const EXISTING_FORM_URL = '';
 
 const CONFIG = {
   "title": "Fresh sourdough in Enfield: would you buy it?",
-  "description": "I'm Don, an Enfield neighbor who has baked sourdough from the same starter for 10 years. I'm thinking of offering weekly bread for Saturday-morning pickup in Enfield, starting around Christmas. I'm not taking orders or payments yet, while I wait on my state cottage food license. This form just tells me what people want. It takes about a minute. If you leave your contact details, you'll hear first when pre-orders open.",
+  "description": "I'm Don, an Enfield neighbor who has baked sourdough from the same starter for 10 years. Soon I'll offer fresh bread for pickup at my home in Enfield on Sundays and Wednesdays. I'm now licensed by the state as a cottage food operation, and ordering opens soon. This form tells me what people want. It takes about a minute. If you leave your contact details, you'll hear first when pre-orders open.",
   "confirmation": "Thanks! I'll be in touch when pre-orders open, probably in mid-December. Questions? Email Don at don@donstech.com.",
   "questions": [
     {
@@ -81,7 +81,7 @@ const CONFIG = {
       "id": "pickup",
       "type": "choice",
       "required": true,
-      "title": "Would Saturday pickup, 9 a.m. to noon, at my home in Enfield work for you?",
+      "title": "Would pickup at my home in Enfield on Sunday (10 a.m.–1 p.m.) or Wednesday (3–6 p.m.) work for you?",
       "options": [
         "Yes",
         "Maybe, but another time would suit me better",
@@ -103,7 +103,7 @@ const CONFIG = {
       "type": "choice",
       "required": false,
       "title": "Would you sign up for a weekly bread subscription?",
-      "help": "Prepay for 4 weeks, pick up every Saturday, and get one loaf free each month.",
+      "help": "Prepay for 4 weeks, pick up once a week, and get one loaf free each month.",
       "options": [
         "Yes",
         "Maybe",

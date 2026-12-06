@@ -32,16 +32,20 @@ in the form, ⋮ > **Get pre-filled link**, fill the question in, **Get link**, 
 ## Free Country loaf
 
 After someone sends the interest form, the page offers a free Country loaf and asks for a
-Saturday pickup time, their name and email or phone. Claims go to a separate Google Form,
+pickup time, their name and email or phone. Claims go to a separate Google Form,
 "Bread is Life: free Country loaf pickups", and its Sheet, so they don't mix with the survey
 answers. You send each person the address and confirm.
 
-Edit `loaf.json` and push to change it:
+Edit `loaf.json` and push to change it. `days` is empty until you choose giveaway days. Add one like this:
 
-- **Close a Saturday** once it's full (about 6 loaves to start): set that day's `"open": false`.
-- **Add a Saturday:** copy a day entry and change `date` and `label`.
+    { "date": "2026-12-20", "label": "Sunday, December 20", "open": true,
+      "slots": ["10–11 a.m.", "11 a.m.–noon", "noon–1 p.m."] }
+
+Wednesday slots: `"3–4 p.m.", "4–5 p.m.", "5–6 p.m."`.
+
+- **Close a day** once it's full (about 6 loaves to start): set that day's `"open": false`.
 - **Change times:** edit that day's `slots`.
-- **Stop the offer:** set the top-level `"open": false`.
+- **Start or stop the offer:** set the top-level `"open"` to `true` or `false`.
 
-Each Saturday stops taking claims the day before, so there's time to bake. When no days are
+Each day stops taking claims the day before, so there's time to bake. When no days are
 open, the offer (and the line about it in the note at the top) disappears.

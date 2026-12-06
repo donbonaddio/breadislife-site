@@ -12,36 +12,5 @@
   "addressNote": "Pickup is at my home in Enfield. I'll email or text you the address and confirm your time.",
   "confirmation": "You're all set. See you {pickup}! I'll email or text you the address and confirm your time. Don",
   "closedMessage": "This week's free loaves have all been claimed. Thank you! I'll let you know when pre-orders open.",
-  "days": [
-    {
-      "date": "2026-12-05",
-      "label": "Saturday, December 5",
-      "open": true,
-      "slots": [
-        "9–10 a.m.",
-        "10–11 a.m.",
-        "11 a.m.–noon"
-      ]
-    },
-    {
-      "date": "2026-12-12",
-      "label": "Saturday, December 12",
-      "open": true,
-      "slots": [
-        "9–10 a.m.",
-        "10–11 a.m.",
-        "11 a.m.–noon"
-      ]
-    },
-    {
-      "date": "2026-12-19",
-      "label": "Saturday, December 19",
-      "open": true,
-      "slots": [
-        "9–10 a.m.",
-        "10–11 a.m.",
-        "11 a.m.–noon"
-      ]
-    }
-  ]
+  "days": []
 }
