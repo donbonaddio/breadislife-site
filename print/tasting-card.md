@@ -29,7 +29,7 @@ Hi neighbor,
 This loaf is a gift: no charge, no catch. I'm Don, I live here in Enfield, and I've
 baked sourdough from the same starter for 10 years.
 
-I'm thinking of baking every week for Saturday-morning pickup in Enfield.
+I'm planning to bake every week for Sunday and Wednesday pickup in Enfield.
 **Nothing is for sale yet.** I'm waiting on my Connecticut cottage food license, and
 I won't take orders or money until it arrives.
 

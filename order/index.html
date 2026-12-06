@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Order — Bread is Life</title>
-<meta name="description" content="Pre-order fresh sourdough from Bread is Life for Saturday curbside pickup in Enfield, CT.">
+<meta name="description" content="Pre-order fresh sourdough from Bread is Life for Sunday or Wednesday curbside pickup in Enfield, CT.">
 <meta property="og:title" content="Order sourdough — Bread is Life">
-<meta property="og:description" content="Fresh sourdough for Saturday curbside pickup in Enfield, CT.">
+<meta property="og:description" content="Fresh sourdough for Sunday or Wednesday curbside pickup in Enfield, CT.">
 <meta property="og:image" content="https://breadislife.app/photos/side.jpg">
 <meta name="theme-color" content="#8a4b1f">
 <meta name="robots" content="noindex">
@@ -184,7 +184,7 @@
     <img src="../photos/side.jpg" srcset="../photos/side-sm.jpg 700w, ../photos/side.jpg 1800w" sizes="(min-width: 46rem) 44rem, 100vw" alt="A Country Round sourdough loaf with a deep, blistered crust" fetchpriority="high">
   </figure>
   <div class="over">
-    <h1>Order for Saturday</h1>
+    <h1>Order your bread</h1>
     <p>Naturally leavened, baked in Enfield. Curbside pickup at Don's door.</p>
   </div>
 </section>
@@ -213,8 +213,8 @@
     </section>
 
     <section class="step" id="pickup" aria-labelledby="h-pickup">
-      <h2 id="h-pickup"><span class="n">2</span>Pick a Saturday and a time</h2>
-      <p class="sub">Order by Wednesday at 8 p.m. for that Saturday's bake.</p>
+      <h2 id="h-pickup"><span class="n">2</span>Pick a day and a time</h2>
+      <p class="sub">Sundays 10 a.m. to 1 p.m. (order by Wednesday 8 p.m.) or Wednesdays 3 to 6 p.m. (order by Sunday 8 p.m.). Baked that morning.</p>
       <div class="days" id="days" role="group" aria-label="Pickup day"></div>
       <div class="windows" id="windows" role="group" aria-label="Pickup time"></div>
       <p class="msg" id="pickup-msg" hidden>Please choose a pickup time.</p>
@@ -388,20 +388,22 @@
   // ---------- pickup ----------
   function renderDays() {
     const box = $('#days');
-    if (!state.days.length) { box.replaceChildren(el('p', { class: 'sub' }, 'No Saturdays are open right now. Please check back soon.')); return; }
+    if (!state.days.length) { box.replaceChildren(el('p', { class: 'sub' }, 'No pickup days are open right now. Please check back soon.')); return; }
     if (!state.day || !state.days.find(d => d.date === state.day && !d.soldOut)) state.day = (state.days.find(d => !d.soldOut) || {}).date || null;
     box.replaceChildren(...state.days.map(d => el('button', {
       type: 'button', class: 'day', 'aria-pressed': String(d.date === state.day), disabled: d.soldOut,
       on: { click: () => { state.day = d.date; state.pickupAt = null; renderDays(); refresh(); } },
     }, el('b', {}, dayName(d.date, { weekday: 'short', month: 'short', day: 'numeric' })),
-       el('small', {}, d.soldOut ? 'Sold out' : d.loavesLeft <= 8 ? `${d.loavesLeft} loaves left` : `Order by ${dayName(addDaysIso(d.date, -3), { weekday: 'short' })} 8 p.m.`))));
+       el('small', {}, d.soldOut ? 'Sold out' : d.loavesLeft <= 8 ? `${d.loavesLeft} loaves left` : `Order by ${cutoffShort(d.cutoff)}`))));
     const day = state.days.find(d => d.date === state.day);
     $('#windows').replaceChildren(...(day ? day.windows.map(w => el('button', {
       type: 'button', class: 'win', 'aria-pressed': String(w.start === state.pickupAt),
       on: { click: () => { state.pickupAt = w.start; $('#pickup-msg').hidden = true; renderDays(); refresh(); } },
     }, w.label)) : []));
   }
-  const addDaysIso = (iso, n) => { const d = new Date(iso + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
+  // "Wed 8 p.m." from the server's cutoff instant (each pickup day has its own cutoff).
+  const cutoffShort = (iso, weekday = 'short') => new Intl.DateTimeFormat('en-US', { timeZone: TZ, weekday, hour: 'numeric', minute: '2-digit' })
+    .format(new Date(iso)).replace(':00', '').replace(/\s?PM$/, ' p.m.').replace(/\s?AM$/, ' a.m.');
   const chosenWindow = () => { const d = state.days.find(x => x.date === state.day); const w = d?.windows.find(x => x.start === state.pickupAt); return w ? { day: d, w } : null; };
 
   // ---------- summary ----------
@@ -611,7 +613,7 @@
     state.keepScroll = false;
   }
 
-  // Cancel (until Wednesday 8 p.m.) and "Something not right?" (pickup day to a week after).
+  // Cancel (until the order cutoff) and "Something not right?" (pickup day to a week after).
   function serviceSection(o, who) {
     const wrap = el('div', { class: 'service', id: 'service' });
     if (o.complaint === 'pending' || o.complaint === 'reviewed') {
@@ -628,7 +630,7 @@
   }
 
   function cancelControl(o, who) {
-    const until = new Intl.DateTimeFormat('en-US', { timeZone: TZ, weekday: 'long', hour: 'numeric', minute: '2-digit' }).format(new Date(o.cancelUntil));
+    const until = cutoffShort(o.cancelUntil, 'long');
     const box = el('div', {});
     const open = el('button', { type: 'button', class: 'linkish' }, `Cancel this order (until ${until})`);
     open.addEventListener('click', () => {
@@ -714,7 +716,7 @@
       if (menu.preview) document.body.prepend(el('div', { class: 'preview-bar', role: 'status' }, 'Private test mode: ordering is open only for you. Charges are real.'));
       if (!menu.preordersOpen || !items().length) { $('#closed-text').textContent = menu.status || ''; $('#closed').hidden = false; return; }
       for (const id of Object.keys(state.bag)) if (!items().some(i => i.id === id)) delete state.bag[id];
-      $('#pickup-blurb').textContent = 'Every loaf is shaped by hand and baked fresh for Saturday pickup.';
+      $('#pickup-blurb').textContent = 'Every loaf is shaped by hand and baked the morning of your pickup.';
       $('#allergen-note').textContent = menu.allergenNote || '';
       renderBreads(); renderDays(); refresh();
       $('#checkout').hidden = false;

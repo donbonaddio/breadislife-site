@@ -108,7 +108,7 @@
   <section class="card" aria-label="A note from Don">
     <p>Hi neighbor,</p>
     <p>If I brought you a loaf, it&rsquo;s a gift: no charge, no catch. I&rsquo;m Don, I live here in Enfield, and I&rsquo;ve baked sourdough from the same starter for 10 years.</p>
-    <p>I&rsquo;m thinking of baking every week for Saturday-morning pickup in Enfield. <b>Nothing is for sale yet.</b> I&rsquo;m waiting on my Connecticut cottage food license, and I won&rsquo;t take orders or money until it arrives.</p>
+    <p>I&rsquo;m planning to bake every week for Sunday and Wednesday pickup in Enfield. <b>Nothing is for sale yet.</b> I&rsquo;m waiting on my Connecticut cottage food license, and I won&rsquo;t take orders or money until it arrives.</p>
     <p>Would you tell me what you&rsquo;d buy? The form below takes about a minute. Leave your email if you&rsquo;d like to hear first when pre-orders open.</p>
     <p id="loaf-teaser" hidden><b>As a thank-you,</b> once you&rsquo;ve sent the form you can pick up my signature Country loaf, free. Enfield only, while they last.</p>
     <p class="sign">Thank you! Don</p>
@@ -354,10 +354,10 @@
     if (!m.preordersOpen) return;
     const box = document.getElementById('order-menu');
     box.append(
-      link('main', orderUrl, 'Pre-order for Saturday pickup'),
+      link('main', orderUrl, 'Pre-order for Sunday or Wednesday pickup'),
       el('p', { class: 'info' }, m.pickup),
       el('p', { class: 'info' }, 'Pay online, then pick up curbside at my door in Enfield. No shipping or delivery.'));
-    for (const item of m.items) {
+    for (const item of m.items.filter(i => !i.hidden)) {
       const card = el('article', { class: 'item' });
       const top = el('div', { class: 'top' });
       top.append(el('h3', {}, item.name), el('span', { class: 'price' }, money(Number(item.price))));
@@ -369,7 +369,7 @@
       box.append(card);
     }
     if (m.allergenNote) box.append(el('p', { class: 'allergens' }, m.allergenNote));
-    document.querySelector('.badge').textContent = 'Pre-orders open · Saturday pickup';
+    document.querySelector('.badge').textContent = 'Pre-orders open · Sunday & Wednesday pickup';
     document.getElementById('order').hidden = false;
     box.hidden = false;
   }).catch(() => {});
