@@ -260,7 +260,7 @@
 
     <section class="step" id="promise" aria-labelledby="h-promise">
       <h2 id="h-promise" style="font-size:1.2rem">Our promise</h2>
-      <p class="sub">If anything about your bread isn't right, tap “Something not right?” on your order, reply to your confirmation email, or write to <a href="mailto:orders@breadislife.app">orders@breadislife.app</a>. We'll refund you and send a thank-you code for your next order. Need to cancel? Open your order (the link is in your confirmation email) and tap Cancel any time before Wednesday at 8 p.m. for a full refund.</p>
+      <p class="sub">If anything about your bread isn't right, tap “Something not right?” on your order, reply to your confirmation email, or write to <a href="mailto:orders@breadislife.app">orders@breadislife.app</a>. We'll refund you and send a thank-you code for your next order. Need to cancel? Open your order (the link is in your confirmation email) and tap Cancel any time before the order deadline for a full refund: Wednesday 8 p.m. for Sunday pickup, Sunday 8 p.m. for Wednesday pickup.</p>
     </section>
   </form>
 
@@ -291,7 +291,10 @@
   const API = LOCAL ? 'http://127.0.0.1:8787' : 'https://breadislife-orders.donbonaddio.workers.dev';
   const TZ = 'America/New_York';
   // Photos from the test bakes. Until each bread has its own, they all use the Country Round photo.
-  const PHOTOS = { country: { src: '../photos/top-sm.jpg', alt: 'Country Round from above, showing the scored ear' } };
+  const PHOTOS = {
+    country: { src: '../photos/top-sm.jpg', alt: 'Country Round from above, showing the scored ear' },
+    'cranberry-pecan': { src: '../photos/cranberry-pecan-sm.jpg', alt: 'A sliced Cranberry Pecan loaf, full of cranberries and pecans' },
+  };
   const DEFAULT_PHOTO = { src: '../photos/top-sm.jpg', alt: 'A Bread is Life sourdough loaf' };
   // Don's private test link (?preview=KEY) opens ordering for this browser tab only, while pre-orders are closed.
   const PREVIEW = (() => {
