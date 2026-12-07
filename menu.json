@@ -61,7 +61,10 @@
         "wheat"
       ],
       "pendingApproval": false,
-      "hidden": true
+      "hidden": true,
+      "special": true,
+      "specialTag": "Back soon",
+      "specialNote": "We're fine-tuning our rye before it joins the regular menu."
     }
   ],
   "ingredientsNote": "Full ingredients will be listed before pre-orders open."

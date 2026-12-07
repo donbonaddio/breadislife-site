@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Survey · Bread is Life</title>
+<meta name="description" content="Tell Bread is Life which sourdough breads you'd buy in Enfield, CT. It takes about a minute, and you'll hear first when ordering opens.">
+<meta name="theme-color" content="#8a4b1f">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../site.css">
+<style>
+  #interest { display: grid; gap: 0.8rem; }
+  #interest button[type="submit"] { justify-self: center; margin-top: 0.4rem; font: inherit; font-weight: 700; font-size: 1.05rem; padding: 0.8rem 1.6rem; border: 0; border-radius: 999px; background: var(--accent); color: var(--paper); cursor: pointer; }
+  .thanks { margin-top: 1rem; }
+  .thanks a, .status a { color: var(--accent); font-weight: 600; }
+  .teaser { margin-top: 1rem; }
+  .loaf { margin-top: 1rem; background: var(--paper); box-shadow: 0 0 0 1.5px var(--accent); border-radius: 16px; padding: 1.4rem; line-height: 1.55; }
+  .loaf h3 { font-size: 1.5rem; color: var(--accent); line-height: 1.2; }
+  .loaf > p { margin-top: 0.6rem; }
+  .loaf form { margin-top: 1rem; display: grid; gap: 0.8rem; }
+  .loaf fieldset, .loaf .field { background: var(--bg); box-shadow: none; }
+  .loaf .day { font-weight: 700; margin-top: 0.5rem; }
+  .loaf .day:first-of-type { margin-top: 0; }
+  .loaf button[type="submit"] { justify-self: center; font: inherit; font-weight: 700; padding: 0.75rem 1.4rem; border: 0; border-radius: 999px; background: var(--accent); color: var(--paper); cursor: pointer; }
+  .loaf-done { font-size: 1.05rem; }
+</style>
+</head>
+<body data-root="../">
+<!-- bar -->
+<header class="bar">
+  <div class="bar-in">
+    <a class="brand" href="../"><img src="../icon.png" alt="" width="34" height="34">Bread is Life</a>
+    <a class="order-pill" href="../order/">Order</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav"><span aria-hidden="true"></span>Menu</button>
+    <nav class="nav" id="nav" aria-label="Site">
+      <ul>
+      <li><a href="../">Home</a></li>
+      <li><a href="../bread/">Our Bread</a></li>
+      <li><a href="../this-week/">This Week</a></li>
+      <li><a href="../specials/">Special Bakes</a></li>
+      <li><a href="../survey/" aria-current="page">Survey</a></li>
+      <li><a href="../feedback/">Feedback</a></li>
+      <li><a href="../help/">Customer Service</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<!-- /bar -->
+<main>
+  <div class="page-head">
+    <h1>Help us plan the menu</h1>
+    <p>Tell us what you'd buy. It takes about a minute.</p>
+  </div>
+  <div class="card">
+    <p>We're getting ready for our first bakes, and your answers help us decide what to make and how much. Leave your email or phone if you'd like to hear first when ordering opens.</p>
+    <p id="loaf-teaser" class="teaser" hidden><b>As a thank-you,</b> once you've sent the form you can pick up our signature Country loaf, free. Enfield only, while they last.</p>
+  </div>
+  <h2 class="section" id="form">The survey</h2>
+  <form id="interest" novalidate>
+    <noscript><p class="status">The form needs JavaScript. You can also email <a href="mailto:orders@breadislife.app?subject=Bread%20is%20Life">orders@breadislife.app</a>.</p></noscript>
+  </form>
+  <p class="status" id="form-status" role="status" hidden></p>
+</main>
+<!-- foot -->
+<footer class="foot-site">
+  Bread is Life · Fresh sourdough · Enfield, CT<br>
+  <a href="mailto:orders@breadislife.app">orders@breadislife.app</a> · <a href="tel:+18603592225">(860) 359-2225</a> · <a href="../help/">Customer service</a><br>
+  Licensed Connecticut cottage food operation · App by <a href="https://donstech.com">donstech</a>
+</footer>
+<!-- /foot -->
+<script src="../site.js"></script>
+<script>
+(() => {
+  const form = document.getElementById('interest');
+  const statusEl = document.getElementById('form-status');
+  let config;
+
+  const el = (tag, attrs = {}, text) => {
+    const n = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
+    if (text) n.textContent = text;
+    return n;
+  };
+
+  function render(cfg) {
+    config = cfg;
+    form.replaceChildren();
+    cfg.questions.forEach((q, i) => {
+      const num = `${i + 1}. `;
+      const box = el(q.type === 'text' ? 'div' : 'fieldset', { class: q.type === 'text' ? 'field' : '', id: `q-${q.id}` });
+      const label = el(q.type === 'text' ? 'label' : 'legend', q.type === 'text' ? { for: `in-${q.id}` } : {}, num + q.title);
+      if (q.required) { label.append(' '); label.append(el('span', { class: 'req', 'aria-hidden': 'true' }, '*')); }
+      box.append(label);
+      if (q.help) box.append(el('p', { class: 'help' }, q.help));
+      if (q.type === 'text') {
+        box.append(el('input', { type: 'text', id: `in-${q.id}`, name: q.id, autocomplete: q.id === 'name' ? 'name' : 'off' }));
+      } else {
+        q.options.forEach((opt, j) => {
+          const l = el('label', { class: 'opt' });
+          const input = el('input', { type: q.type === 'checkboxes' ? 'checkbox' : 'radio', name: q.id, value: opt, id: `in-${q.id}-${j}` });
+          if (q.required) input.setAttribute('aria-required', 'true');
+          l.append(input, el('span', {}, opt));
+          box.append(l);
+        });
+      }
+      if (q.required) box.append(el('p', { class: 'error' }, q.type === 'checkboxes' ? 'Please pick at least one.' : 'Please pick one.'));
+      if (q.showIf) box.hidden = true;
+      form.append(box);
+    });
+    const btn = el('button', { type: 'submit' }, 'Send');
+    form.append(btn);
+    form.addEventListener('change', updateVisibility);
+  }
+
+  const answers = id => [...form.querySelectorAll(`[name="${id}"]`)]
+    .filter(i => i.type === 'text' ? i.value.trim() : i.checked)
+    .map(i => i.type === 'text' ? i.value.trim() : i.value);
+
+  function visible(q) {
+    return !q.showIf || answers(q.showIf.question).includes(q.showIf.answer);
+  }
+
+  function updateVisibility() {
+    for (const q of config.questions) {
+      const box = document.getElementById(`q-${q.id}`);
+      box.hidden = !visible(q);
+      if (q.required && answers(q.id).length) box.classList.remove('invalid');
+    }
+  }
+
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    let firstBad;
+    for (const q of config.questions) {
+      const box = document.getElementById(`q-${q.id}`);
+      const bad = q.required && visible(q) && !answers(q.id).length;
+      box.classList.toggle('invalid', bad);
+      if (bad && !firstBad) firstBad = box;
+    }
+    if (firstBad) { firstBad.scrollIntoView({ block: 'center' }); firstBad.querySelector('input')?.focus(); return; }
+
+    const connected = config.googleFormId && config.questions.every(q => q.entry);
+    if (!connected) {
+      showStatus('Sorry, the form isn’t switched on yet. Please email <a href="mailto:orders@breadislife.app?subject=Bread%20is%20Life">orders@breadislife.app</a> instead.');
+      return;
+    }
+    const body = new URLSearchParams();
+    for (const q of config.questions) {
+      if (!visible(q)) continue;
+      for (const a of answers(q.id)) body.append(q.entry, a);
+    }
+    const btn = form.querySelector('button');
+    btn.disabled = true; btn.textContent = 'Sending…';
+    try {
+      // Google Forms accepts the post but sends no CORS headers, so the response is opaque.
+      await fetch(`https://docs.google.com/forms/d/e/${config.googleFormId}/formResponse`, { method: 'POST', mode: 'no-cors', body });
+      form.hidden = true;
+      const thanks = el('div', { class: 'thanks', role: 'status' });
+      thanks.innerHTML = config.confirmation.replace('orders@breadislife.app', '<a href="mailto:orders@breadislife.app?subject=Bread%20is%20Life">orders@breadislife.app</a>');
+      form.after(thanks);
+      statusEl.hidden = true;
+      thanks.scrollIntoView({ block: 'center' });
+      document.dispatchEvent(new CustomEvent('interest-sent', { detail: { name: answers('name')[0] || '', contact: answers('contact')[0] || '', after: thanks } }));
+    } catch {
+      btn.disabled = false; btn.textContent = 'Send';
+      showStatus('That didn’t go through. Check your connection and try again, or email <a href="mailto:orders@breadislife.app?subject=Bread%20is%20Life">orders@breadislife.app</a>.');
+    }
+  });
+
+  function showStatus(html) { statusEl.innerHTML = html; statusEl.hidden = false; }
+
+  fetch('../form.json', { cache: 'no-cache' })
+    .then(r => r.json())
+    .then(render)
+    .catch(() => showStatus('The form couldn’t load. Please email <a href="mailto:orders@breadislife.app?subject=Bread%20is%20Life">orders@breadislife.app</a> instead.'));
+})();
+</script>
+<script>
+// Free Country loaf: offered after the survey is sent. Settings and pickup days live in loaf.json.
+(() => {
+  let cfg;
+  const el = (tag, attrs = {}, text) => {
+    const n = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
+    if (text) n.textContent = text;
+    return n;
+  };
+  const today = (() => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; })();
+  const connected = c => c.googleFormId && ['pickup', 'name', 'contact', 'note'].every(k => c.entries[k]);
+  // Claims close the day before each pickup, so there's time to bake.
+  const openDays = c => c.days.filter(d => d.open && d.date > today && d.slots.length);
+
+  fetch('../loaf.json', { cache: 'no-cache' }).then(r => r.json()).then(c => {
+    if (!c.open || !connected(c) || !openDays(c).length) return;
+    cfg = c;
+    document.getElementById('loaf-teaser').hidden = false;
+  }).catch(() => {});
+
+  document.addEventListener('interest-sent', e => {
+    if (!cfg) return;
+    const { name, contact, after } = e.detail;
+    const box = el('section', { class: 'loaf', id: 'loaf', 'aria-label': cfg.title });
+    box.append(el('h3', {}, cfg.title), el('p', {}, cfg.intro));
+    const f = el('form', { novalidate: '' });
+
+    const when = el('fieldset', { id: 'loaf-when' });
+    when.append(el('legend', {}, 'When would you like to pick it up?'));
+    openDays(cfg).forEach(d => {
+      when.append(el('p', { class: 'day' }, d.label));
+      d.slots.forEach((slot, j) => {
+        const l = el('label', { class: 'opt' });
+        l.append(el('input', { type: 'radio', name: 'pickup', value: `${d.label}, ${slot}`, id: `pk-${d.date}-${j}` }), el('span', {}, slot));
+        when.append(l);
+      });
+    });
+    when.append(el('p', { class: 'error' }, 'Please pick a time.'));
+
+    const field = (id, label, value, required, autocomplete) => {
+      const b = el('div', { class: 'field', id: `loaf-${id}` });
+      const lab = el('label', { for: `lf-${id}` }, label);
+      if (required) { lab.append(' '); lab.append(el('span', { class: 'req', 'aria-hidden': 'true' }, '*')); }
+      const input = el('input', { type: 'text', id: `lf-${id}`, name: id, autocomplete });
+      input.value = value;
+      b.append(lab, input);
+      if (required) b.append(el('p', { class: 'error' }, 'Please fill this in.'));
+      return b;
+    };
+    f.append(when,
+      field('name', 'Your name', name, true, 'name'),
+      field('contact', 'Email or phone, for the address and to confirm', contact, true, 'email'),
+      field('note', 'Anything I should know? (optional)', '', false, 'off'));
+    f.append(el('p', { class: 'muted' }, cfg.addressNote));
+    const btn = el('button', { type: 'submit' }, 'Claim my loaf');
+    f.append(btn);
+    box.append(f);
+    after.after(box);
+
+    const value = n => { const i = f.querySelector(`[name="${n}"]${n === 'pickup' ? ':checked' : ''}`); return i ? i.value.trim() : ''; };
+    f.addEventListener('change', () => { if (value('pickup')) when.classList.remove('invalid'); });
+    f.addEventListener('submit', async ev => {
+      ev.preventDefault();
+      let first;
+      for (const [n, b] of [['pickup', when], ['name', f.querySelector('#loaf-name')], ['contact', f.querySelector('#loaf-contact')]]) {
+        const bad = !value(n);
+        b.classList.toggle('invalid', bad);
+        if (bad && !first) first = b;
+      }
+      if (first) { first.scrollIntoView({ block: 'center' }); first.querySelector('input')?.focus(); return; }
+      const body = new URLSearchParams();
+      for (const n of ['pickup', 'name', 'contact', 'note']) if (value(n)) body.append(cfg.entries[n], value(n));
+      btn.disabled = true; btn.textContent = 'Sending…';
+      try {
+        await fetch(`https://docs.google.com/forms/d/e/${cfg.googleFormId}/formResponse`, { method: 'POST', mode: 'no-cors', body });
+        const done = el('p', { class: 'loaf-done', role: 'status' }, cfg.confirmation.replace('{pickup}', value('pickup')));
+        f.replaceWith(done);
+        box.scrollIntoView({ block: 'center' });
+      } catch {
+        btn.disabled = false; btn.textContent = 'Claim my loaf';
+        if (!f.querySelector('.status')) f.append(el('p', { class: 'status' }, 'That didn’t go through. Check your connection and try again, or email orders@breadislife.app.'));
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>

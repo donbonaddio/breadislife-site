@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Feedback · Bread is Life</title>
+<meta name="description" content="Tell Bread is Life what you think of our sourdough. Every note is read by the baker.">
+<meta name="theme-color" content="#8a4b1f">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body data-root="../">
+<!-- bar -->
+<header class="bar">
+  <div class="bar-in">
+    <a class="brand" href="../"><img src="../icon.png" alt="" width="34" height="34">Bread is Life</a>
+    <a class="order-pill" href="../order/">Order</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav"><span aria-hidden="true"></span>Menu</button>
+    <nav class="nav" id="nav" aria-label="Site">
+      <ul>
+      <li><a href="../">Home</a></li>
+      <li><a href="../bread/">Our Bread</a></li>
+      <li><a href="../this-week/">This Week</a></li>
+      <li><a href="../specials/">Special Bakes</a></li>
+      <li><a href="../survey/">Survey</a></li>
+      <li><a href="../feedback/" aria-current="page">Feedback</a></li>
+      <li><a href="../help/">Customer Service</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<!-- /bar -->
+<main>
+  <div class="page-head">
+    <h1>Tell us what you think</h1>
+    <p>Loved a loaf? Want something new? We read every note.</p>
+  </div>
+  <form class="stack" id="fb" novalidate>
+    <div class="field">
+      <label for="fb-bread">Which bread is this about?</label>
+      <select id="fb-bread" name="bread"><option value="">Choose one (optional)</option></select>
+    </div>
+    <fieldset id="fb-rating-box">
+      <legend>How was it?</legend>
+      <label class="opt"><input type="radio" name="rating" value="Loved it"><span>Loved it</span></label>
+      <label class="opt"><input type="radio" name="rating" value="Liked it"><span>Liked it</span></label>
+      <label class="opt"><input type="radio" name="rating" value="It was OK"><span>It was OK</span></label>
+      <label class="opt"><input type="radio" name="rating" value="Not for me"><span>Not for me</span></label>
+    </fieldset>
+    <div class="field" id="fb-message-box">
+      <label for="fb-message">Your thoughts <span class="req" aria-hidden="true">*</span></label>
+      <p class="help">What did you like? What would you change? Is there a bread you'd love to see?</p>
+      <textarea id="fb-message" name="message" maxlength="2000" required></textarea>
+      <p class="error">Please write a few words.</p>
+    </div>
+    <div class="field">
+      <label for="fb-name">Your name (optional)</label>
+      <input type="text" id="fb-name" name="name" autocomplete="name" maxlength="100">
+    </div>
+    <div class="field" id="fb-email-box">
+      <label for="fb-email">Email (optional)</label>
+      <p class="help">Only if you'd like a reply.</p>
+      <input type="email" id="fb-email" name="email" autocomplete="email" maxlength="200">
+      <p class="error">That email doesn't look right.</p>
+    </div>
+    <div class="hp" aria-hidden="true"><label for="fb-website">Leave this empty</label><input type="text" id="fb-website" name="website" tabindex="-1" autocomplete="off"></div>
+    <button class="btn" type="submit">Send feedback</button>
+  </form>
+  <p class="status" id="fb-status" role="status" hidden></p>
+  <div class="card" style="margin-top:1.6rem">
+    <h3>Problem with an order?</h3>
+    <p>If something wasn't right with your bread, go to <a href="../help/">customer service</a>. We'll make it right.</p>
+  </div>
+</main>
+<!-- foot -->
+<footer class="foot-site">
+  Bread is Life · Fresh sourdough · Enfield, CT<br>
+  <a href="mailto:orders@breadislife.app">orders@breadislife.app</a> · <a href="tel:+18603592225">(860) 359-2225</a> · <a href="../help/">Customer service</a><br>
+  Licensed Connecticut cottage food operation · App by <a href="https://donstech.com">donstech</a>
+</footer>
+<!-- /foot -->
+<script src="../site.js"></script>
+<script>
+(() => {
+  const API = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) && new URLSearchParams(location.search).has('local')
+    ? 'http://127.0.0.1:8787' : 'https://breadislife-orders.donbonaddio.workers.dev';
+  const f = document.getElementById('fb');
+  const status = document.getElementById('fb-status');
+  const sel = document.getElementById('fb-bread');
+  const fill = menu => {
+    const names = menu.items.filter(i => !i.hidden || i.special).map(i => i.name);
+    for (const n of [...names, 'Something else']) sel.append(window.BIL.el('option', { value: n }, n));
+    const want = new URLSearchParams(location.search).get('bread');
+    if (want) { const o = [...sel.options].find(o => o.value.toLowerCase() === want.toLowerCase()); if (o) sel.value = o.value; }
+  };
+  window.BIL.menu ? fill(window.BIL.menu) : document.addEventListener('menu-ready', e => fill(e.detail));
+
+  const v = n => (f.elements[n].value || '').trim();
+  const msgBox = document.getElementById('fb-message-box');
+  const emailBox = document.getElementById('fb-email-box');
+  f.addEventListener('input', () => { if (v('message')) msgBox.classList.remove('invalid'); });
+  f.addEventListener('submit', async e => {
+    e.preventDefault();
+    const badMsg = !v('message');
+    const badEmail = v('email') && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('email'));
+    msgBox.classList.toggle('invalid', badMsg);
+    emailBox.classList.toggle('invalid', !!badEmail);
+    if (badMsg || badEmail) { (badMsg ? msgBox : emailBox).querySelector('textarea, input').focus(); return; }
+    const btn = f.querySelector('button');
+    btn.disabled = true; btn.textContent = 'Sending…'; status.hidden = true;
+    const rating = f.querySelector('[name=rating]:checked')?.value || '';
+    try {
+      const res = await fetch(API + '/feedback', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ bread: v('bread'), rating, message: v('message'), name: v('name'), email: v('email'), website: v('website') }) });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || 'failed');
+      const t = window.BIL.el('div', { class: 'thanks', role: 'status' }, v('email') ? 'Thank you! We read every note, and we’ll reply by email.' : 'Thank you! We read every note.');
+      f.replaceWith(t);
+      t.scrollIntoView({ block: 'center' });
+    } catch (err) {
+      btn.disabled = false; btn.textContent = 'Send feedback';
+      status.innerHTML = 'That didn’t go through. Please try again, or email <a href="mailto:orders@breadislife.app?subject=Feedback">orders@breadislife.app</a>.';
+      status.hidden = false;
+    }
+  });
+})();
+</script>
+</body>
+</html>

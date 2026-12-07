@@ -215,7 +215,7 @@
 
     <section class="step" id="pickup" aria-labelledby="h-pickup">
       <h2 id="h-pickup"><span class="n">2</span>Pick a day and a time</h2>
-      <p class="sub">Sundays 10 a.m. to 1 p.m. (order by Wednesday 8 p.m.) or Wednesdays 3 to 6 p.m. (order by Sunday 8 p.m.). Baked that morning.</p>
+      <p class="sub">Sundays 10 a.m. to 1 p.m. (order by Wednesday 8 p.m.) or Wednesdays 3 to 6 p.m. (order by Sunday 8 p.m.). Baked fresh for your pickup.</p>
       <div class="days" id="days" role="group" aria-label="Pickup day"></div>
       <div class="windows" id="windows" role="group" aria-label="Pickup time"></div>
       <p class="msg" id="pickup-msg" hidden>Please choose a pickup time.</p>
@@ -720,7 +720,7 @@
       if (menu.preview) document.body.prepend(el('div', { class: 'preview-bar', role: 'status' }, 'Private test mode: ordering is open only for you. Charges are real.'));
       if (!menu.preordersOpen || !items().length) { $('#closed-text').textContent = menu.status || ''; $('#closed').hidden = false; return; }
       for (const id of Object.keys(state.bag)) if (!items().some(i => i.id === id)) delete state.bag[id];
-      $('#pickup-blurb').textContent = 'Every loaf is shaped by hand and baked the morning of your pickup.';
+      $('#pickup-blurb').textContent = 'Every loaf is shaped by hand and baked fresh for your pickup.';
       $('#allergen-note').textContent = menu.allergenNote || '';
       renderBreads(); renderDays(); refresh();
       $('#checkout').hidden = false;
