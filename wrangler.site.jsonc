@@ -3,5 +3,9 @@
 {
   "name": "breadislife-site",
   "compatibility_date": "2026-12-01",
+  "routes": [
+    { "pattern": "breadislife.app", "custom_domain": true },
+    { "pattern": "www.breadislife.app", "custom_domain": true }
+  ],
   "assets": { "directory": "./.publish", "html_handling": "auto-trailing-slash", "not_found_handling": "none" }
 }
