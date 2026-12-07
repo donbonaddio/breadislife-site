@@ -24,6 +24,7 @@
   const PHOTOS = {
     country: { src: 'photos/side-sm.jpg', alt: 'A Country Round sourdough loaf with a deep, blistered crust' },
     'cranberry-pecan': { src: 'photos/cranberry-pecan-sm.jpg', alt: 'A Cranberry Pecan sourdough loaf' },
+    ciabatta: { src: 'photos/ciabatta-sm.jpg', alt: 'Sliced ciabatta showing its open, airy crumb beside a floury whole loaf' },
   };
 
   function card(item, menu, { photo = true } = {}) {
