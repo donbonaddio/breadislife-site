@@ -44,9 +44,10 @@
       "name": "Demi-Baguettes",
       "price": 9,
       "unit": "2 demi-baguettes, about 1 lb 6 oz",
-      "description": "Crisp short baguettes made with a poolish and sourdough leaven. Best the day you pick them up.",
+      "description": "Crisp short baguettes topped with sesame seeds, made with a poolish and sourdough leaven. Best the day you pick them up.",
       "allergens": [
-        "wheat"
+        "wheat",
+        "sesame"
       ],
       "pendingApproval": false
     },
@@ -59,7 +60,8 @@
       "allergens": [
         "wheat"
       ],
-      "pendingApproval": false
+      "pendingApproval": false,
+      "hidden": true
     }
   ],
   "ingredientsNote": "Full ingredients will be listed before pre-orders open."
