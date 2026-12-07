@@ -1,0 +1,7 @@
+// Cloudflare config for the public website (static files only, no server code).
+// Used by tools/publish.sh; the order server has its own config in ../breadislife-orders.
+{
+  "name": "breadislife-site",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./.publish", "html_handling": "auto-trailing-slash", "not_found_handling": "none" }
+}
