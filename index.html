@@ -110,6 +110,27 @@
     <p class="fine" style="margin-top:0.8rem">See <a href="this-week/">this week's schedule</a> for what's baking.</p>
   </div>
 
+  <section id="notify">
+    <h2 class="section">Be the first to know</h2>
+    <div class="card">
+      <p>We open for pre-orders soon. Leave your email and we'll write when ordering opens. We'll only email you about Bread is Life, we never share your email, and you can ask us to take you off anytime.</p>
+      <form class="stack" id="su" novalidate>
+        <div class="field">
+          <label for="su-name">First name (optional)</label>
+          <input type="text" id="su-name" name="name" autocomplete="given-name" maxlength="100">
+        </div>
+        <div class="field" id="su-email-box">
+          <label for="su-email">Email</label>
+          <input type="email" id="su-email" name="email" autocomplete="email" maxlength="200" required>
+          <p class="error">That email doesn't look right.</p>
+        </div>
+        <div class="hp" aria-hidden="true"><label for="su-website">Leave this empty</label><input type="text" id="su-website" name="website" tabindex="-1" autocomplete="off"></div>
+        <button class="btn" type="submit">Tell me when ordering opens</button>
+      </form>
+      <p class="status" id="su-status" role="status" hidden></p>
+    </div>
+  </section>
+
   <h2 class="section">What we hope to do</h2>
   <div class="card mission">
     Put good, honest bread on more tables in Enfield, and give neighbors one more reason to meet at the door. Bread is life. It's meant to be shared.
@@ -132,8 +153,35 @@
 <!-- /foot -->
 <script src="site.js"></script>
 <script>
+  (() => {
+    const API = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) && new URLSearchParams(location.search).has('local')
+      ? 'http://127.0.0.1:8787' : 'https://breadislife-orders.donbonaddio.workers.dev';
+    const f = document.getElementById('su'), status = document.getElementById('su-status'), box = document.getElementById('su-email-box');
+    const v = n => (f.elements[n].value || '').trim();
+    f.addEventListener('submit', async e => {
+      e.preventDefault();
+      const bad = !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('email'));
+      box.classList.toggle('invalid', bad);
+      if (bad) { f.elements.email.focus(); return; }
+      const btn = f.querySelector('button');
+      btn.disabled = true; btn.textContent = 'Saving…'; status.hidden = true;
+      try {
+        const res = await fetch(API + '/signup', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email: v('email'), name: v('name'), website: v('website'), source: 'home' }) });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.error || 'failed');
+        f.replaceWith(window.BIL.el('div', { class: 'thanks', role: 'status' }, 'Thank you' + (v('name') ? ', ' + v('name') : '') + '! We’ll email you when ordering opens.'));
+      } catch (err) {
+        btn.disabled = false; btn.textContent = 'Tell me when ordering opens';
+        status.innerHTML = 'That didn’t go through. Please try again, or email <a href="mailto:orders@breadislife.app?subject=Tell%20me%20when%20ordering%20opens">orders@breadislife.app</a>.';
+        status.hidden = false;
+      }
+    });
+    f.addEventListener('input', () => box.classList.remove('invalid'));
+  })();
   document.addEventListener('menu-ready', e => {
     if (!e.detail.preordersOpen) return;
+    document.getElementById('notify').hidden = true;
     document.getElementById('badge').textContent = 'Now taking pre-orders';
     const main = document.getElementById('hero-main');
     main.textContent = 'Order now';
