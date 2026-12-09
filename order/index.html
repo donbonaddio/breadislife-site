@@ -164,6 +164,10 @@
   .confirm-row .yes { background: var(--accent); color: var(--accent-ink); }
   .confirm-row .no { background: var(--soft); color: var(--ink); }
   .done .check.muted { background: var(--muted); }
+  .pickupqr { margin: 1.2rem auto 0; max-width: 290px; background: #fff; border-radius: 18px; padding: 1rem 1rem .9rem; text-align: center; box-shadow: var(--shadow); }
+  .pickupqr h3 { font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 0; }
+  .pickupqr img { display: block; width: 200px; height: 200px; margin: .6rem auto; image-rendering: pixelated; }
+  .pickupqr p { font-size: .9rem; color: var(--muted); margin: 0; }
   .steps-list li { margin-top: .35rem; }
   footer { max-width: 46rem; margin: 3rem auto 0; padding: 0 1.2rem; font-size: .85rem; color: var(--muted); text-align: center; }
   footer a { color: var(--muted); font-weight: 500; }
@@ -583,6 +587,7 @@
       : ({ PREPARED: 'Ready for pickup', COMPLETED: 'Picked up' }[o.fulfillment] || 'Confirmed');
     const isToday = o.pickupDate === todayInEnfield();
     const canArrive = isToday && o.status === 'paid' && !['COMPLETED', 'CANCELED'].includes(o.fulfillment);
+    const showQr = Boolean(o.pickupQr) && !closed && o.fulfillment !== 'COMPLETED';
     const box = $('#done');
     const hereBtn = el('button', { type: 'button', class: 'here', disabled: Boolean(o.arrivedAt) }, o.arrivedAt ? 'We know you’re here. Bringing it out!' : 'I’m here');
     hereBtn.addEventListener('click', async () => {
@@ -599,6 +604,10 @@
       el('h2', {}, fresh ? `See you ${dayName(o.pickupDate, { weekday: 'long' })}, ${o.name.split(' ')[0]}` : status),
       el('p', { class: 'lead' }, lead),
       el('p', { class: 'ordercode', 'aria-label': `Order number ${o.code.split('').join(' ')}` }, o.code),
+      showQr ? el('div', { class: 'pickupqr' },
+        el('h3', {}, 'Your pickup code'),
+        el('img', { src: o.pickupQr, alt: `Pickup QR code for order ${o.code}`, width: '200', height: '200' }),
+        el('p', {}, 'Show this at pickup (on your phone or a screenshot), or just tell us your order number.')) : null,
       el('div', { class: 'crumb' }, el('img', { src: '../photos/crumb-sm.jpg', alt: 'The open crumb of a sliced Country Round' })),
       el('div', { class: 'panel summary' },
         el('p', { class: 'when' }, `${closed ? 'Was for' : 'Curbside pickup'} ${longDay(o.pickupDate)}, ${windowText(o)}`),
