@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-06",
+  "updated": "2026-12-11",
   "preordersOpen": false,
   "status": "Pre-orders open once the Connecticut cottage food license arrives.",
   "pickup": "Sundays 10 a.m. to 1 p.m. and Wednesdays 3 to 6 p.m., at Don's home in Enfield, CT",
@@ -7,10 +7,10 @@
   "items": [
     {
       "id": "country",
-      "name": "Country Round",
+      "name": "Daily Bread",
       "price": 11,
       "unit": "large loaf, about 1¾ lb",
-      "description": "The everyday sourdough: bread and whole wheat flour, water, salt.",
+      "description": "Our signature country sourdough, shaped long for even slices.",
       "allergens": [
         "wheat"
       ],
