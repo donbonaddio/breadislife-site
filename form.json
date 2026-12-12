@@ -2,7 +2,7 @@
   "googleFormId": "1FAIpQLSekeUriN4-_VSWD9d-2kMQ6GrA_m3gsI-31GIHX7w9XOuGK_A",
   "title": "Fresh sourdough in Enfield: would you buy it?",
   "description": "I'm Don, an Enfield neighbor who has baked sourdough from the same starter for 10 years. Soon I'll offer fresh bread for pickup at my home in Enfield on Sundays and Wednesdays. I'm now licensed by the state as a cottage food operation, and ordering opens soon. This form tells me what people want. It takes about a minute. If you leave your contact details, you'll hear first when pre-orders open.",
-  "confirmation": "Thanks! I'll be in touch when pre-orders open, probably in mid-December. Questions? Email Don at orders@breadislife.app.",
+  "confirmation": "Thanks! I'll be in touch when pre-orders open after Christmas. Questions? Email Don at orders@breadislife.app.",
   "questions": [
     {
       "id": "buy",
@@ -11,12 +11,12 @@
       "required": true,
       "title": "Which of these would you buy?",
       "options": [
-        "Country sourdough loaf, $11",
-        "Focaccia, 9×13 slab with herbs and sea salt, $14",
-        "Cranberry pecan sourdough, $14",
-        "Cinnamon raisin sourdough, $13",
-        "Sourdough bagels, half dozen, $15",
-        "Seeded sourdough (flax, sunflower, pumpkin, sesame), $13",
+        "Daily Bread (country sourdough), $11",
+        "Harvest Wheat (30% whole wheat), $12",
+        "Ciabatta, 2 large, $8",
+        "Demi-baguettes, 2, $9",
+        "Cranberry Pecan (special bake), $16",
+        "Rye with caraway, $12",
         "None of these at these prices"
       ]
     },
@@ -39,7 +39,7 @@
       "entry": "entry.1150287499",
       "type": "choice",
       "required": true,
-      "title": "What do you think of $11 for a large (about 1¾ lb) country loaf?",
+      "title": "What do you think of $11 for a large (about 1¾ lb) Daily Bread loaf?",
       "options": [
         "A good deal",
         "About right",
@@ -101,7 +101,7 @@
       "type": "text",
       "required": false,
       "title": "Anything else you'd want me to bake?",
-      "help": "For example rye, baguettes or sandwich loaves. Please note: I can't make gluten-free bread, and every item is made in a home kitchen that also handles nuts and seeds."
+      "help": "For example focaccia, bagels or sandwich loaves. Please note: I can't make gluten-free bread, and every item is made in a home kitchen that also handles nuts and seeds."
     },
     {
       "id": "heard",
