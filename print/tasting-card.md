@@ -20,7 +20,7 @@ This folder is left out of the published site by `_config.yml`.
 
 **Bread is Life**
 
-Fresh sourdough, baked in Enfield
+Fresh artisan bread, baked in Enfield
 
 ## Back
 

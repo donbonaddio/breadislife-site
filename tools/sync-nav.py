@@ -48,7 +48,7 @@ def foot(here: str) -> str:
     up = "" if here == "" else "../"
     return f"""<!-- foot -->
 <footer class="foot-site">
-  Bread is Life · Fresh sourdough · Enfield, CT<br>
+  Bread is Life · Fresh artisan bread · Enfield, CT<br>
   <a href="mailto:orders@breadislife.app">orders@breadislife.app</a> · <a href="tel:+18603592225">(860) 359-2225</a> · <a href="{up}help/">Customer service</a><br>
   Licensed Connecticut cottage food operation · App by <a href="https://donstech.com">donstech</a>
 </footer>
