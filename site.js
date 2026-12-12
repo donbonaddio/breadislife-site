@@ -26,6 +26,7 @@
     'cranberry-pecan': { src: 'photos/cranberry-pecan-sm.jpg', alt: 'A Cranberry Pecan sourdough loaf' },
     ciabatta: { src: 'photos/ciabatta-sm.jpg', alt: 'Sliced ciabatta showing its open, airy crumb beside a floury whole loaf' },
     'demi-baguettes': { src: 'photos/demi-baguettes-sm.jpg', alt: 'A sesame demi-baguette with open, golden scores' },
+    rye: { src: 'photos/rye-sm.jpg', alt: 'A Rye with Caraway loaf cut open, showing its caraway-flecked crumb' },
   };
 
   function card(item, menu, { photo = true } = {}) {
