@@ -23,6 +23,7 @@
   // Photos we have so far, by menu id. Add more as Don photographs each bread.
   const PHOTOS = {
     country: { src: 'photos/daily-bread-side-sm.jpg', alt: 'A Daily Bread loaf, long and floured, with a deep golden crust' },
+    'harvest-wheat': { src: 'photos/harvest-wheat-side-sm.jpg', alt: 'A Harvest Wheat loaf, long and deep brown, with a dark scored ear' },
     'cranberry-pecan': { src: 'photos/cranberry-pecan-sm.jpg', alt: 'A Cranberry Pecan sourdough loaf' },
     ciabatta: { src: 'photos/ciabatta-sm.jpg', alt: 'Sliced ciabatta showing its open, airy crumb beside a floury whole loaf' },
     'demi-baguettes': { src: 'photos/demi-baguettes-sm.jpg', alt: 'A sesame demi-baguette with open, golden scores' },
