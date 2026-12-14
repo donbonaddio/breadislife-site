@@ -8,7 +8,7 @@ Pushing to `main` makes changes live.
   from this file, and the iPhone app reads the same file.
 - `menu.json`: the menu the iPhone app shows. With `preordersOpen` true and an `orderUrl`
   (the Square Online order page), the site and app show Order buttons: see `print/preorders.md`.
-- `loaf.json`: the free Country loaf offer shown after someone sends the form (see below).
+- `loaf.json`: the free Daily Bread loaf offer shown after someone sends the form (see below).
 - `print/`: the tasting card text and its QR code (to https://breadislife.app/#form).
   Not published; `_config.yml` excludes it.
 
@@ -29,11 +29,11 @@ answers may not land in the right column. Adding or removing a question needs it
 in the form, ⋮ > **Get pre-filled link**, fill the question in, **Get link**, and copy the
 `entry.NNN` from the link into that question's `entry`.
 
-## Free Country loaf
+## Free Daily Bread loaf
 
-After someone sends the interest form, the page offers a free Country loaf and asks for a
+After someone sends the interest form, the page offers a free Daily Bread loaf and asks for a
 pickup time, their name and email or phone. Claims go to a separate Google Form,
-"Bread is Life: free Country loaf pickups", and its Sheet, so they don't mix with the survey
+"Bread is Life: free Daily Bread loaf pickups", and its Sheet, so they don't mix with the survey
 answers. You send each person the address and confirm.
 
 Edit `loaf.json` and push to change it. `days` is empty until you choose giveaway days. Add one like this:
