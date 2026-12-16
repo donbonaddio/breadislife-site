@@ -20,6 +20,9 @@ PAGES = [
     ("help", "Customer Service"),
 ]
 
+# Pages that get the bar and footer but aren't in the menu (the footer links to them).
+EXTRA = ["privacy", "terms"]
+
 
 def bar(here: str) -> str:
     up = "" if here == "" else "../"
@@ -50,13 +53,15 @@ def foot(here: str) -> str:
 <footer class="foot-site">
   Bread is Life · Fresh artisan bread · Enfield, CT<br>
   <a href="mailto:orders@breadislife.app">orders@breadislife.app</a> · <a href="tel:+18603592225">(860) 359-2225</a> · <a href="{up}help/">Customer service</a><br>
-  Licensed Connecticut cottage food operation · App by <a href="https://donstech.com">donstech</a>
+  <a href="{up}privacy/">Privacy</a> · <a href="{up}terms/">Terms</a><br>
+  Licensed Connecticut cottage food operation · App by <a href="https://donstech.com">donstech</a><br>
+  Bread is Life is a trade name of donstech L.L.C.
 </footer>
 <!-- /foot -->"""
 
 
 def main() -> None:
-    for folder, _ in PAGES:
+    for folder in [f for f, _ in PAGES] + EXTRA:
         path = ROOT / folder / "index.html" if folder else ROOT / "index.html"
         if not path.exists():
             print("missing", path)

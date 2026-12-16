@@ -40,7 +40,7 @@ main { max-width: 44rem; margin: 0 auto; padding: 2.4rem 1.1rem 1rem; }
 .page-head { text-align: center; margin-bottom: 2rem; }
 .page-head h1 { font-size: clamp(2.1rem, 8vw, 3rem); color: var(--accent); line-height: 1.08; letter-spacing: -0.01em; }
 .page-head p { margin: 0.7rem auto 0; color: var(--muted); font-size: 1.1rem; max-width: 34ch; }
-h2.section { margin: 2.8rem 0 1rem; font-size: clamp(1.5rem, 5.5vw, 1.9rem); color: var(--accent); line-height: 1.15; }
+h2.section { margin: 2.8rem 0 1rem; font-size: clamp(1.5rem, 5.5vw, 1.9rem); color: var(--accent); line-height: 1.15; scroll-margin-top: 4.5rem; }
 .card { background: var(--paper); box-shadow: 0 0 0 1px var(--line); border-radius: 16px; padding: 1.2rem 1.3rem; }
 .card + .card { margin-top: 0.8rem; }
 .card h3 { font-size: 1.25rem; color: var(--accent); line-height: 1.25; }
