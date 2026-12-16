@@ -11,7 +11,7 @@
       "required": true,
       "title": "Which of these would you buy?",
       "options": [
-        "Daily Bread (country sourdough), $11",
+        "Country Sourdough, $11",
         "Harvest Wheat (wheat blend), $12",
         "Ciabatta, 2 large, $8",
         "Demi-baguettes, 2, $9",
@@ -39,7 +39,7 @@
       "entry": "entry.1150287499",
       "type": "choice",
       "required": true,
-      "title": "What do you think of $11 for a large (about 1¾ lb) Daily Bread loaf?",
+      "title": "What do you think of $11 for a large (about 1¾ lb) Country Sourdough loaf?",
       "options": [
         "A good deal",
         "About right",

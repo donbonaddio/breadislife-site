@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-11",
+  "updated": "2026-12-16",
   "preordersOpen": false,
   "status": "Pre-orders open once the Connecticut cottage food license arrives.",
   "pickup": "Sundays 10 a.m. to 1 p.m. and Wednesdays 3 to 6 p.m., at Don's home in Enfield, CT",
@@ -7,21 +7,21 @@
   "items": [
     {
       "id": "country",
-      "name": "Daily Bread",
+      "name": "Country Sourdough",
       "price": 11,
       "unit": "large loaf, about 1¾ lb",
-      "description": "Our signature country sourdough, shaped long for even slices.",
+      "description": "Our daily bread: a classic country sourdough with a crisp crust and open crumb.",
       "allergens": [
         "wheat"
       ],
-      "pendingApproval": false
+      "pendingApproval": true
     },
     {
       "id": "harvest-wheat",
       "name": "Harvest Wheat",
       "price": 12,
       "unit": "large loaf, about 1¾ lb",
-      "description": "Our country sourdough made with a blend of bread flour and whole wheat, for a nutty, wholesome loaf shaped long like the Daily Bread.",
+      "description": "Our sourdough made with bread flour and whole wheat, for a nutty, wholesome loaf shaped long for even slices.",
       "allergens": [
         "wheat"
       ],

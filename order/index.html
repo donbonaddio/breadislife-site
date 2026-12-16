@@ -187,7 +187,7 @@
 
 <section class="hero" aria-label="Bread is Life">
   <figure>
-    <img src="../photos/daily-bread-side.jpg" srcset="../photos/daily-bread-side-sm.jpg 700w, ../photos/daily-bread-side.jpg 1800w" sizes="(min-width: 46rem) 44rem, 100vw" alt="A Daily Bread loaf, long and floured, with a deep golden crust" fetchpriority="high">
+    <img src="../photos/daily-bread-side.jpg" srcset="../photos/daily-bread-side-sm.jpg 700w, ../photos/daily-bread-side.jpg 1800w" sizes="(min-width: 46rem) 44rem, 100vw" alt="A Country Sourdough loaf, long and floured, with a deep golden crust" fetchpriority="high">
   </figure>
   <div class="over">
     <h1>Order your bread</h1>
@@ -297,7 +297,7 @@
   const TZ = 'America/New_York';
   // Photos from the test bakes. Breads without their own photo use DEFAULT_PHOTO.
   const PHOTOS = {
-    country: { src: '../photos/daily-bread-top-sm.jpg', alt: 'A Daily Bread loaf from above, showing its long scored ear' },
+    country: { src: '../photos/daily-bread-top-sm.jpg', alt: 'A Country Sourdough loaf from above, showing its long scored ear' },
     'harvest-wheat': { src: '../photos/harvest-wheat-top-sm.jpg', alt: 'A Harvest Wheat loaf from above, showing its long scored ear and freckled whole wheat crust' },
     'cranberry-pecan': { src: '../photos/cranberry-pecan-sm.jpg', alt: 'A sliced Cranberry Pecan loaf, full of cranberries and pecans' },
     rye: { src: '../photos/rye-sm.jpg', alt: 'A Rye with Caraway loaf cut open, showing its caraway-flecked crumb' },
@@ -612,7 +612,7 @@
         el('h3', {}, 'Your pickup code'),
         el('img', { src: o.pickupQr, alt: `Pickup QR code for order ${o.code}`, width: '200', height: '200' }),
         el('p', {}, 'Show this at pickup (on your phone or a screenshot), or just tell us your order number.')) : null,
-      el('div', { class: 'crumb' }, el('img', { src: '../photos/daily-bread-crumb-sm.jpg', alt: 'A Daily Bread loaf split open, showing its open, airy crumb' })),
+      el('div', { class: 'crumb' }, el('img', { src: '../photos/daily-bread-crumb-sm.jpg', alt: 'A Country Sourdough loaf split open, showing its open, airy crumb' })),
       el('div', { class: 'panel summary' },
         el('p', { class: 'when' }, `${closed ? 'Was for' : 'Curbside pickup'} ${longDay(o.pickupDate)}, ${windowText(o)}`),
         ...o.items.map(i => el('div', { class: 'line' }, el('span', {}, `${i.qty} × ${i.name}`), el('span', {}, money(i.qty * i.price_cents)))),
