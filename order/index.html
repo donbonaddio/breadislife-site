@@ -96,6 +96,7 @@
   label.f { display: block; font-weight: 600; font-size: .95rem; }
   label.f .opt { font-weight: 500; color: var(--muted); }
   input.t, textarea.t { display: block; width: 100%; margin-top: .3rem; font: inherit; font-size: 1rem; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: .72rem .85rem; }
+  .hint { margin-top: .4rem; font-size: .82rem; line-height: 1.45; color: var(--muted); }
   textarea.t { resize: vertical; min-height: 4.6rem; }
   input.t:focus, textarea.t:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: transparent; }
   .bad input.t { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
@@ -236,7 +237,7 @@
           <div id="f-name"><label class="f" for="name">Name</label><input class="t" id="name" name="name" autocomplete="name" required maxlength="80"><p class="msg" hidden></p></div>
           <div id="f-email"><label class="f" for="email">Email</label><input class="t" id="email" name="email" type="email" autocomplete="email" inputmode="email" required><p class="msg" hidden></p></div>
         </div>
-        <div id="f-phone"><label class="f" for="phone">Mobile <span class="opt">(optional, for a text if anything changes)</span></label><input class="t" id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel"><p class="msg" hidden></p></div>
+        <div id="f-phone"><label class="f" for="phone">Mobile <span class="opt">(optional, for a text if anything changes)</span></label><input class="t" id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" aria-describedby="phone-help"><p class="msg" hidden></p><p class="hint" id="phone-help">By adding your number, you agree to texts from Bread is Life about this order. Message frequency varies. Message and data rates may apply. Reply STOP to opt out or HELP for help. See our <a href="../privacy/#texts" target="_blank" rel="noopener">privacy policy</a> and <a href="../terms/#texts" target="_blank" rel="noopener">terms</a>.</p></div>
         <div id="f-note"><label class="f" for="note">Anything we should know? <span class="opt">(optional)</span></label><textarea class="t" id="note" name="note" maxlength="500"></textarea><p class="msg" hidden></p></div>
         <div id="f-code"><label class="f" for="code">Thank-you code <span class="opt">(optional)</span></label><input class="t" id="code" name="code" autocomplete="off" autocapitalize="characters" spellcheck="false"><p class="msg" hidden></p></div>
       </div>
