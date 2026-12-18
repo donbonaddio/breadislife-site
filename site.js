@@ -20,20 +20,63 @@
   };
   const money = n => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: Number.isInteger(n) ? 0 : 2 }).format(n);
 
-  // Photos we have so far, by menu id. Add more as Don photographs each bread.
+  // Photos by menu id, in the order shown: top, side, crumb, food. Each file has a -sm.jpg (700 wide) and
+  // a -th.jpg (240 wide) version. To add a food photo, add one more line: ['Food', 'file-name', 'description'].
   const PHOTOS = {
-    country: { src: 'photos/daily-bread-side-sm.jpg', alt: 'A Country Sourdough loaf, long and floured, with a deep golden crust' },
-    'harvest-wheat': { src: 'photos/harvest-wheat-2-side-sm.jpg', alt: 'A Harvest Wheat loaf, long and deep brown, with a dark scored ear' },
-    'cranberry-pecan': { src: 'photos/cranberry-pecan-sm.jpg', alt: 'A Cranberry Pecan sourdough loaf' },
-    ciabatta: { src: 'photos/ciabatta-sm.jpg', alt: 'Sliced ciabatta showing its open, airy crumb beside a floury whole loaf' },
-    'demi-baguettes': { src: 'photos/demi-baguettes-sm.jpg', alt: 'A sesame demi-baguette with open, golden scores' },
-    rye: { src: 'photos/rye-sm.jpg', alt: 'A Rye with Caraway loaf cut open, showing its caraway-flecked crumb' },
+    country: [
+      ['Top', 'daily-bread-top', 'A Country Sourdough loaf from above, showing its long scored ear'],
+      ['Side', 'daily-bread-side', 'A Country Sourdough loaf, long and floured, with a deep golden crust'],
+      ['Crumb', 'daily-bread-crumb', 'A Country Sourdough loaf cut open, showing its open crumb'],
+    ],
+    'harvest-wheat': [
+      ['Top', 'harvest-wheat-2-top', 'A Harvest Wheat loaf from above, deep brown with a long scored ear'],
+      ['Side', 'harvest-wheat-2-side', 'A Harvest Wheat loaf, long and deep brown, with a dark scored ear'],
+      ['Crumb', 'harvest-wheat-2-crumb', 'A Harvest Wheat loaf cut open, showing its open, airy whole wheat crumb'],
+    ],
+    ciabatta: [
+      ['Top', 'ciabatta-top', 'Two floury ciabatta loaves, one resting across the other'],
+      ['Side', 'ciabatta-side', 'A long, floury ciabatta loaf from the side'],
+      ['Crumb', 'ciabatta', 'Sliced ciabatta showing its open, airy crumb beside a floury whole loaf'],
+    ],
+    'demi-baguettes': [
+      ['Top', 'demi-baguettes', 'A sesame demi-baguette with open, golden scores'],
+      ['Side', 'demi-baguettes-side', 'A golden sesame demi-baguette from the side'],
+      ['Crumb', 'demi-baguettes-crumb', 'A split demi-baguette showing its open, airy crumb'],
+    ],
+    'cranberry-pecan': [
+      ['Top', 'cranberry-pecan-top', 'A Cranberry Pecan loaf from above, with a dark, open score'],
+      ['Side', 'cranberry-pecan-side', 'A floured Cranberry Pecan loaf from the side'],
+      ['Crumb', 'cranberry-pecan', 'A sliced Cranberry Pecan loaf, full of cranberries and pecans'],
+    ],
+    rye: [
+      ['Top', 'rye-top', 'A Rye with Caraway loaf from above, split open along the top'],
+      ['Side', 'rye-side', 'A Rye with Caraway loaf from the side'],
+      ['Crumb', 'rye', 'A Rye with Caraway loaf cut open, showing its caraway-flecked crumb'],
+    ],
   };
+
+  // Swipeable photo with a row of labeled thumbnails below it.
+  function carousel(item, shots) {
+    const box = el('div', { class: 'shots', role: 'group', 'aria-label': `Photos of ${item.name}` });
+    const strip = el('div', { class: 'strip' });
+    const views = el('div', { class: 'views' });
+    const still = matchMedia('(prefers-reduced-motion: reduce)');
+    const mark = n => [...views.children].forEach((b, i) => b.setAttribute('aria-pressed', String(i === n)));
+    shots.forEach(([label, file, alt], i) => {
+      strip.append(el('img', { src: `${root}photos/${file}-sm.jpg`, alt, width: 700, height: 525, loading: 'lazy' }));
+      const b = el('button', { type: 'button', 'aria-pressed': String(i === 0) });
+      b.append(el('img', { src: `${root}photos/${file}-th.jpg`, alt: '', width: 240, height: 180, loading: 'lazy' }), el('span', {}, label));
+      b.addEventListener('click', () => strip.scrollTo({ left: i * strip.clientWidth, behavior: still.matches ? 'auto' : 'smooth' }));
+      views.append(b);
+    });
+    strip.addEventListener('scroll', () => mark(Math.round(strip.scrollLeft / strip.clientWidth)), { passive: true });
+    box.append(strip, views);
+    return box;
+  }
 
   function card(item, menu, { photo = true } = {}) {
     const art = el('article', { class: 'item', id: item.id });
-    const p = PHOTOS[item.id];
-    if (photo && p) art.append(el('img', { src: root + p.src, alt: p.alt, loading: 'lazy' }));
+    if (photo && PHOTOS[item.id]) art.append(carousel(item, PHOTOS[item.id]));
     const body = el('div', { class: 'body' });
     const top = el('div', { class: 'top' });
     top.append(el('h3', {}, item.name), el('span', { class: 'price' }, money(Number(item.price))));
